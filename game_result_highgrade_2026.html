@@ -3,245 +3,286 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="東京都北区の少年野球チーム 谷端ジュニアの2026年高学年試合結果。試合日、対戦相手、スコア、勝敗を掲載。">
-<title>2026年 試合結果｜谷端ジュニア</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>谷端ジュニア 2026年度試合結果</title>
 <style>
-:root{--navy:#12345a;--blue:#1769aa;--pale:#f2f6fa;--line:#dce5ee;--text:#233244;--muted:#64748b;--win:#16834a;--lose:#c43d3d;--draw:#b7791f}
-*{box-sizing:border-box}
-body{margin:0;background:#f5f7fa;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",Meiryo,sans-serif;line-height:1.6}
-a{color:inherit}
-.site-header{background:linear-gradient(135deg,#102f52,#1769aa);color:white;padding:34px 18px 38px;text-align:center}
-.header-inner,.container{width:min(1080px,calc(100% - 32px));margin:auto}
-.back-link{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 16px;font-size:.92rem;margin-bottom:22px;transition:.2s}
-.back-link:hover{background:rgba(255,255,255,.15);transform:translateY(-1px)}
-.eyebrow{font-size:.78rem;letter-spacing:.16em;opacity:.85;margin:0 0 8px}
-h1{font-size:clamp(1.7rem,4vw,2.55rem);line-height:1.25;margin:0;font-weight:800}
-.header-sub{margin:12px 0 0;color:#dcecff;font-size:.95rem}
-.container{padding:26px 0 48px}
-.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
-.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;box-shadow:0 3px 12px rgba(20,45,75,.04)}
-.stat-label{font-size:.82rem;color:var(--muted);margin-bottom:4px}
-.stat-value{font-size:clamp(1.45rem,3vw,2rem);font-weight:800;color:var(--navy);line-height:1.2}
-.stat-value small{font-size:.8rem;font-weight:600}
-.toolbar{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:1fr 190px;gap:10px;margin-bottom:18px}
-input,select{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:11px 12px;font:inherit;background:#fff;color:var(--text);min-width:0}
-input:focus,select:focus{outline:3px solid rgba(23,105,170,.15);border-color:var(--blue)}
-.result-count{color:var(--muted);font-size:.88rem;margin:0 0 10px}
-.table-wrap{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(20,45,75,.04)}
-table{width:100%;border-collapse:collapse;font-size:.93rem}
-thead{background:#eaf1f8;color:#183b60}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #e8edf2;vertical-align:middle}
-th{font-weight:700;white-space:nowrap}
-tbody tr:hover{background:#f8fbff}
-tbody tr:last-child td{border-bottom:0}
-.date{white-space:nowrap;font-variant-numeric:tabular-nums;color:#475569}
-.score{font-weight:800;font-size:1.02rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.badge{display:inline-block;min-width:3.2em;text-align:center;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:800}
-.win{color:var(--win);background:#e6f5ec}
-.lose{color:var(--lose);background:#fdecec}
-.draw{color:var(--draw);background:#fff4d9}
-.competition{color:#536579;font-size:.83rem}
-.empty{padding:32px;text-align:center;color:var(--muted)}
-.note{margin:14px 2px 0;color:var(--muted);font-size:.8rem}
-footer{text-align:center;color:#718096;font-size:.8rem;padding:20px}
-@media(max-width:700px){
- .summary{grid-template-columns:repeat(2,1fr);gap:9px}
- .stat{padding:13px 8px}
- .toolbar{grid-template-columns:1fr}
- .table-wrap{overflow-x:auto}
- table{min-width:690px}
- th,td{padding:10px 11px}
- .site-header{padding-top:26px}
+:root {
+  --main: #174a7e;
+  --light: #eef4fa;
+  --border: #dce3eb;
+  --win: #16834a;
+  --loss: #c0392b;
+  --draw: #777;
 }
-@media print{
- body{background:white}.back-link,.toolbar{display:none}.site-header{background:white;color:#12345a;padding:16px}.header-sub{color:#475569}.stat,.table-wrap{box-shadow:none}.container{width:100%;padding:10px}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans JP",
+    "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  color: #263238;
+  background: #f5f7fa;
+  line-height: 1.65;
+}
+header {
+  background: var(--main);
+  color: white;
+  padding: 24px 16px;
+  text-align: center;
+}
+header h1 { margin: 8px 0; font-size: 1.65rem; }
+header p { margin: 0; opacity: .9; }
+.home {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 7px 14px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 20px;
+  color: white;
+  text-decoration: none;
+  font-size: .9rem;
+}
+.home:hover { background: rgba(255,255,255,.15); }
+.container {
+  max-width: 1100px;
+  margin: 22px auto;
+  padding: 0 14px 40px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.stat {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 8px;
+  text-align: center;
+}
+.stat strong {
+  display: block;
+  font-size: 1.55rem;
+  color: var(--main);
+}
+.stat span { font-size: .82rem; color: #667; }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+.filters select, .filters input {
+  min-width: 150px;
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccd5df;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+.count { margin: 10px 2px; color: #667; font-size: .9rem; }
+.table-wrap {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+th, td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: var(--light);
+  color: var(--main);
+  white-space: nowrap;
+  font-size: .9rem;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #f8fbff; }
+.score { font-weight: 700; white-space: nowrap; }
+.result {
+  display: inline-block;
+  min-width: 38px;
+  padding: 3px 8px;
+  border-radius: 15px;
+  text-align: center;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.win { background: #e3f5eb; color: var(--win); }
+.loss { background: #fde9e7; color: var(--loss); }
+.draw { background: #eee; color: var(--draw); }
+a.detail { color: var(--main); text-decoration: none; }
+a.detail:hover { text-decoration: underline; }
+.empty { padding: 30px; text-align: center; color: #777; }
+footer {
+  text-align: center;
+  color: #889;
+  font-size: .8rem;
+  padding: 20px;
+}
+@media(max-width:600px) {
+  header h1 { font-size: 1.3rem; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .container { margin-top: 14px; }
 }
 </style>
 </head>
 <body>
-<header class="site-header">
- <div class="header-inner">
-  <a class="back-link" href="https://yoji-t.github.io/yabata-jr/">← ホームへ戻る</a>
-  <p class="eyebrow">YABATA JUNIOR BASEBALL CLUB</p>
-  <h1>2026年 試合結果</h1>
-  <p class="header-sub">谷端ジュニア｜高学年（4〜6年生）</p>
- </div>
+
+<header>
+  <a class="home" href="https://yoji-t.github.io/yabata-jr/">
+    ← ホームへ戻る
+  </a>
+  <h1>谷端ジュニア 試合結果</h1>
+  <p>2026年度・高学年（4〜6年生）</p>
 </header>
+
 <main class="container">
- <section class="summary" aria-label="試合成績">
-  <div class="stat"><div class="stat-label">試合数</div><div class="stat-value" id="total">—</div></div>
-  <div class="stat"><div class="stat-label">勝利</div><div class="stat-value" id="wins">—</div></div>
-  <div class="stat"><div class="stat-label">敗戦・引分</div><div class="stat-value"><span id="losses">—</span><small> / </small><span id="draws">—</span></div></div>
-  <div class="stat"><div class="stat-label">勝率</div><div class="stat-value" id="rate">—</div></div>
- </section>
- <section class="toolbar" aria-label="試合結果の検索">
-  <input id="search" type="search" placeholder="対戦相手・大会名・球場で検索…" aria-label="キーワード検索">
-  <select id="month" aria-label="月で絞り込み"><option value="">すべての月</option></select>
- </section>
- <p class="result-count" id="count" aria-live="polite"></p>
- <div class="table-wrap">
-  <table>
-   <thead><tr><th>日付</th><th>大会・試合</th><th>対戦相手</th><th>スコア</th><th>勝敗</th><th>試合場所</th></tr></thead>
-   <tbody id="games"></tbody>
-  </table>
-  <div class="empty" id="empty" hidden>該当する試合結果はありません。</div>
- </div>
- <p class="note">※掲載内容はチームの試合結果記録に基づいています。スコア表記は登録内容をもとに整理しています。</p>
+  <section class="stats">
+    <div class="stat"><strong id="total">0</strong><span>試合数</span></div>
+    <div class="stat"><strong id="wins">0</strong><span>勝利</span></div>
+    <div class="stat"><strong id="losses">0</strong><span>敗戦</span></div>
+    <div class="stat"><strong id="rate">0%</strong><span>勝率（引分除く）</span></div>
+  </section>
+
+  <section class="filters">
+    <select id="month">
+      <option value="">すべての月</option>
+      <option value="01">1月</option>
+      <option value="02">2月</option>
+      <option value="03">3月</option>
+      <option value="04">4月</option>
+      <option value="05">5月</option>
+      <option value="06">6月</option>
+      <option value="07">7月</option>
+      <option value="08">8月</option>
+      <option value="09">9月</option>
+      <option value="10">10月</option>
+      <option value="11">11月</option>
+      <option value="12">12月</option>
+    </select>
+    <select id="result">
+      <option value="">すべての結果</option>
+      <option value="勝">勝ち</option>
+      <option value="負">負け</option>
+      <option value="分">引き分け</option>
+    </select>
+    <input id="keyword" type="search" placeholder="対戦相手・会場で検索">
+  </section>
+
+  <p class="count" id="count"></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>日付</th>
+          <th>対戦相手</th>
+          <th>スコア</th>
+          <th>結果</th>
+          <th>会場</th>
+          <th>詳細</th>
+        </tr>
+      </thead>
+      <tbody id="matches"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>該当する試合はありません。</div>
+  </div>
 </main>
-<footer>© 谷端ジュニア</footer>
+
+<footer>谷端ジュニア 2026年度試合結果</footer>
+
 <script>
-const games = [
-["2025-11-24","豊島堀船","6-0","勝ち","北区中央公園","滝野川大会新人戦"],
-["2025-11-30","豊島堀船","12-0","勝ち","新荒川大橋野球場","練習試合"],
-["2025-12-06","新田ファイヤーズ","9-2","勝ち","北区中央公園","滝野川大会新人戦"],
-["2025-12-07","BBC","10-3","勝ち","北区中央公園","滝野川大会新人戦"],
-["2025-12-21","深川ジャイアンツ","0-3","負け","新荒川大橋野球場","クリスマスカップ"],
-["2026-01-11","駒込ベアーズ","23-3","勝ち","西新井緑地野球場","練習試合"],
-["2026-01-12","台東ジャニーズ","9-3","勝ち","東白髭公園野球場","練習試合①"],
-["2026-01-12","台東ジャニーズ","5-2","勝ち","東白髭公園野球場","練習試合②"],
-["2026-01-18","成増第二ライオンズ","6-1","勝ち","戸田橋野球場","練習試合①"],
-["2026-01-18","成増第二ライオンズ","5-2","勝ち","戸田橋野球場","練習試合②"],
-["2026-01-24","高島エイト","4-3","勝ち","多摩川緑地野球場","ナガセケンコー杯"],
-["2026-01-25","中村ウィンズ","4-1","勝ち","新荒川大橋野球場","練習試合"],
-["2026-01-31","西千タイガース","7-0","勝ち","西新井緑地野球場","練習試合①"],
-["2026-01-31","西千タイガース","5-1","勝ち","西新井緑地野球場","練習試合②"],
-["2026-02-01","ジュニアヤンガース","6-5","勝ち","豊島五丁目グリーンスポーツ広場","練習試合①"],
-["2026-02-01","ジュニアヤンガース","3-2","勝ち","豊島五丁目グリーンスポーツ広場","練習試合②"],
-["2026-02-07","扇ターキーズ","3-2","勝ち","川口市東スポーツセンター","練習試合①"],
-["2026-02-07","扇ターキーズ","14-0","勝ち","川口市東スポーツセンター","練習試合②"],
-["2026-02-14","東京ウイング","4-5","負け","多摩川緑地野球場","練習試合"],
-["2026-02-15","フェニックス","8-0","勝ち","西新井緑地野球場","練習試合①"],
-["2026-02-15","フェニックス","6-0","勝ち","西新井緑地野球場","練習試合②"],
-["2026-02-21","成増第二ライオンズ","8-0","勝ち","戸田橋野球場","東京都城北少年野球大会"],
-["2026-02-22","王子ドルフィンズ","9-0","勝ち","新荒川大橋野球場","くりくり少年野球大会"],
-["2026-02-22","鷺宮スタージョーズ","3-10","負け","多摩川緑地野球場","ナガセケンコー杯"],
-["2026-03-07","玉川ラプターズ","9-1","勝ち","新荒川大橋野球場","ミズノベースボールドリームカップ"],
-["2026-03-07","玉川ラプターズ","13-2","勝ち","新荒川大橋野球場","練習試合"],
-["2026-03-08","豊島堀船","5-3","勝ち","新荒川大橋野球場","北区大会"],
-["2026-03-14","青梅ドラゴンズ","7-3","勝ち","新荒川大橋野球場","年中夢球杯"],
-["2026-03-14","青梅ドラゴンズ","11-8","勝ち","新荒川大橋野球場","練習試合"],
-["2026-03-15","大塚ミスギホープ","8-0","勝ち","文京区立第一中学校","練習試合①"],
-["2026-03-15","大塚ミスギホープ","3-1","勝ち","文京区立第一中学校","練習試合②"],
-["2026-03-20","城北メッツ","9-2","勝ち","浮間子どもスポーツ広場","北区大会"],
-["2026-03-20","仲宿ファイターズ","15-6","勝ち","戸田橋野球場","練習試合"],
-["2026-03-21","大泉ファイターズ","10-0","勝ち","戸田橋野球場","東京都城北少年野球大会"],
-["2026-03-22","城北メッツ","4-3","勝ち","新荒川大橋野球場","北区大会"],
-["2026-03-29","諏訪クラブ","16-5","勝ち","新荒川大橋野球場","東京都知事杯北区代表決定大会"],
-["2026-03-29","清瀬レッドライオンズ","1-8","負け","豊島五丁目グリーンスポーツ広場","ミズノベースボールドリームカップ"],
-["2026-04-04","船堀ダックスクラブ","11-0","勝ち","江戸川区臨海野球場","年中夢球杯"],
-["2026-04-05","十条イーグルス","9-0","勝ち","新荒川大橋野球場","スポーツ少年団北区春季大会"],
-["2026-04-05","西浮間イーグルス","15-1","勝ち","新荒川大橋野球場","東京都知事杯北区代表決定大会"],
-["2026-04-11","リトルフィッシュ","4-3","勝ち","戸田橋野球場","東京都城北少年野球大会"],
-["2026-04-12","城北メッツ","2-3","負け","新荒川大橋野球場","くりくり少年野球大会北区代表決定大会"],
-["2026-04-12","赤西ナイン","13-2","勝ち","新荒川大橋野球場","スポーツ少年団北区春季大会"],
-["2026-04-18","諏訪クラブ","8-1","勝ち","浮間子どもスポーツ広場","浮間リーグ"],
-["2026-04-19","城北メッツ","7-2","勝ち","新荒川大橋野球場","東京都知事杯北区代表決定大会"],
-["2026-04-26","BBC","9-2","勝ち","新荒川大橋野球場","東京都知事杯北区代表決定大会"],
-["2026-04-29","西浮間イーグルス","12-6","勝ち","新荒川大橋野球場","ジャビットカップ北区代表決定大会"],
-["2026-05-02","旗の台クラブ","0-6","負け","大井埠頭海浜公園野球場","宮本慎也杯"],
-["2026-05-02","旗の台クラブ","3-5","負け","大井埠頭海浜公園野球場","練習試合"],
-["2026-05-03","若木ベースボールクラブ","11-2","勝ち","浮間子どもスポーツ広場","浮間リーグ"],
-["2026-05-03","桜川ドリームス","9-6","勝ち","浮間子どもスポーツ広場","浮間リーグ"],
-["2026-05-06","王子ドルフィンズ","10-0","勝ち","新荒川大橋野球場","志茂大会"],
-["2026-05-09","百草台フェニックス","1-3","負け","百草台運動広場","年中夢球杯"],
-["2026-05-09","西千タイガース","4-1","勝ち","戸田橋野球場","東京都城北少年野球大会"],
-["2026-05-10","舎人スポーツ少年団","20-0","勝ち","江北橋右岸野球場","スポーツ少年団城北ブロック大会"],
-["2026-05-17","四谷スワローズ","8-6","勝ち","郷土の森野球場","マクドナルド・トーナメント"],
-["2026-05-23","長後ベアーズ","10-1","勝ち","浮間子どもスポーツ広場","浮間リーグ"],
-["2026-05-23","オール中台","9-0","勝ち","浮間子どもスポーツ広場","浮間リーグ"],
-["2026-05-24","清瀬レッドライオンズ","6-0","勝ち","郷土の森野球場","マクドナルドトーナメント"],
-["2026-05-30","西浮間イーグルス","5-4","勝ち","新荒川大橋野球場","志茂大会"],
-["2026-05-31","国立シャークス","11-12","負け","郷土の森野球場","マクドナルドトーナメント"],
-["2026-06-06","BBC","14-0","勝ち","新荒川大橋野球場","志茂大会"],
-["2026-06-07","諏訪クラブ","7-0","勝ち","新荒川大橋野球場","ジャビットカップ北区代表決定大会"],
-["2026-06-14","十八軒アトムズ","7-4","勝ち","八王子滝ガ原野球場","東京都知事杯"],
-["2026-06-21","いずみスワローズ","4-5","負け","八王子滝ガ原野球場","東京都知事杯"],
-["2026-06-28","マッハブレーブス","3-1","勝ち","新荒川大橋野球場","ジャビットカップ北区代表決定大会"],
-["2026-06-28","BBC","8-3","勝ち","浮間子どもスポーツ広場","浮間大会"],
-["2026-07-04","豊島堀船","3-2","勝ち","新荒川大橋野球場","志茂大会"],
-["2026-07-04","稲田クラブ","19-1","勝ち","北区中央公園","滝野川大会"],
-["2026-07-05","豊島堀船","2-1","勝ち","新荒川大橋野球場","ジャビットカップ北区代表決定大会"],
-["2026-07-05","城北メッツ","5-6","負け","北区中央公園","滝野川大会"],
-["2026-07-11","旭町野球クラブ","3-4","負け","戸田橋野球場","東京都城北少年野球大会"],
-["2026-07-11","竹仲","3-9","負け","戸田橋野球場","東京都城北少年野球大会"],
-["2026-07-12","墨田選抜","1-1（2-1）","勝ち","錦糸公園野球場","東京都学童選抜野球大会"],
-["2026-07-19","世田谷選抜","6-4","勝ち","錦糸公園野球場","東京都学童選抜野球大会"],
-["2026-07-19","中央選抜","7-0","勝ち","錦糸公園野球場","東京都学童選抜野球大会"],
-["2026-07-20","江東選抜","10-2","勝ち","東白髭公園野球場","東京都学童選抜野球大会"],
-["2026-07-20","江戸川選抜","1-2","負け","東白髭公園野球場","東京都学童選抜野球大会"],
-["2026-07-25","マッハブレーブス","9-5","勝ち","戸田橋野球場","オールジャパンベースボールリーグ"],
-["2026-07-26","新田ファイヤーズ","16-2","勝ち","鹿浜橋右岸","オールジャパンベースボールリーグ"],
-["2026-08-08","中野島あけぼの","9-6","勝ち","三鷹大沢総合グラウンド","ジャビットカップチャンピオン大会"],
-["2026-08-09","下麻岡少年野球部","9-8","勝ち","三鷹大沢総合グラウンド","ジャビットカップチャンピオン大会"],
-["2026-08-14","東桂少年野球部","14-3","勝ち","住吉球場","練習試合"],
-["2026-08-22","つくしシャークス","2-3","負け","夢の島野球場","ジャビットカップチャンピオン大会"],
-["2026-08-23","中台クラブ","8-3","勝ち","板橋城北野球場","練習試合"],
-["2026-08-29","豊島堀船","18-0","勝ち","浮間子どもスポーツ広場","浮間リーグ"],
-["2026-08-30","BBC","8-1","勝ち","浮間子どもスポーツ広場","浮間リーグ"],
-["2026-08-30","赤西ナイン","7-1","勝ち","浮間子どもスポーツ広場","浮間リーグ"],
-["2026-09-22","西浮間イーグルス","9-2","勝ち","新荒川大橋野球場","北区秋季大会"],
-["2026-09-22","戸ニ小ジャガース","6-0","勝ち","浮間子どもスポーツ広場","浮間リーグ"],
-["2026-09-23","稲田クラブ","7-0","勝ち","新荒川大橋野球場","志茂大会"],
-["2026-09-27","豊島堀船","0-4","負け","新荒川大橋野球場","北区秋季大会"],
-["2026-10-03","飛鳥ジュニア","9-0","勝ち","新荒川大橋野球場","志茂大会"],
-["2026-10-04","ブルースカイズ","3-1","勝ち","新荒川大橋野球場","北区秋季大会"],
-["2026-10-04","高島平セブンスターズ","6-1","勝ち","浮間子どもスポーツ広場","浮間リーグ"],
-["2026-10-10","マッハブレーブス","9-8","勝ち","赤羽自然観察公園","赤羽大会"],
-["2026-10-10","BBC","10-1","勝ち","新荒川大橋野球場","志茂大会"],
-["2026-10-11","豊島堀船","6-7","負け","赤羽自然観察公園","赤羽大会"],
-["2026-10-12","中台クラブ","5-3","勝ち","板橋城北野球場","練習試合"],
-["2026-10-18","高円寺メイト","2-9","負け","篠崎公園野球場","東京都スポーツ少年団大会"],
-["2026-10-18","梶山レッドスターズ","10-3","勝ち","戸田橋野球場","東京都城北少年野球大会"],
-["2026-11-01","飛鳥ジュニア","7-0","勝ち","新荒川大橋野球場","ジュニア大会"],
-["2026-11-01","豊島堀船","5-4","勝ち","新荒川大橋野球場","練習試合"],
-["2026-11-03","マッハブレーブス","4-0","勝ち","新荒川大橋野球場","志茂大会"],
-["2026-11-07","元加賀","7-6","勝ち","夢の島野球場","練習試合①"],
-["2026-11-07","元加賀","5-5","引き分け","夢の島野球場","練習試合②"],
-["2026-11-08","小松フェニックス","4-5","負け","四ツ木橋野球場","練習試合①"],
-["2026-11-08","小松フェニックス","2-7","負け","四ツ木橋野球場","練習試合②"],
-["2026-11-15","稲田クラブ","9-0","勝ち","北区中央公園","北区ジュニア大会"],
-["2026-11-22","馬込ジャガーズ","2-4","負け","リバーサイドスポーツセンター","台東区都知事杯"],
-["2026-11-23","マッハブレーブス","10-0","勝ち","浮間子どもスポーツ広場","浮間大会"]
+// 試合データをここに登録してください。
+// 各試合は date, opponent, score, result, venue, url の形式です。
+// result は「勝」「負」「分」のいずれかです。
+const matchData = [
+  // 例：
+  // {
+  //   date: "2026-04-01",
+  //   opponent: "対戦チーム名",
+  //   score: "5 - 2",
+  //   result: "勝",
+  //   venue: "試合会場",
+  //   url: "Notionの試合ページURL"
+  // }
 ];
 
-const tbody=document.getElementById('games');
-const search=document.getElementById('search');
-const month=document.getElementById('month');
-const fmtDate=s=>{const [y,m,d]=s.split('-');return `${y}年${Number(m)}月${Number(d)}日`};
-const months=[...new Set(games.map(g=>g[0].slice(0,7)))];
-months.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=`${m.slice(0,4)}年${Number(m.slice(5))}月`;month.append(o)});
-const w=games.filter(g=>g[3]==='勝ち').length,l=games.filter(g=>g[3]==='負け').length,d=games.filter(g=>g[3]==='引き分け').length;
-document.getElementById('total').textContent=games.length;
-document.getElementById('wins').textContent=w;
-document.getElementById('losses').textContent=l;
-document.getElementById('draws').textContent=d;
-document.getElementById('rate').textContent=`${(w/(w+l)*100).toFixed(1)}%`;
+const tbody = document.getElementById("matches");
 
-function render(){
- const q=search.value.trim().toLocaleLowerCase();
- const m=month.value;
- const filtered=games.filter(g=>(!m||g[0].startsWith(m))&&(!q||g.join(' ').toLocaleLowerCase().includes(q)));
- tbody.replaceChildren();
- filtered.forEach(g=>{
-  const tr=document.createElement('tr');
-  const vals=[fmtDate(g[0]),g[5],g[1],g[2],g[3],g[4]];
-  vals.forEach((v,i)=>{
-   const td=document.createElement('td');
-   if(i===0){td.className='date';td.textContent=v}
-   else if(i===1){td.className='competition';td.textContent=v}
-   else if(i===3){td.className='score';td.textContent=v}
-   else if(i===4){const b=document.createElement('span');b.className='badge '+(v==='勝ち'?'win':v==='負け'?'lose':'draw');b.textContent=v;td.append(b)}
-   else td.textContent=v;
-   tr.append(td);
+function render() {
+  const month = document.getElementById("month").value;
+  const result = document.getElementById("result").value;
+  const keyword = document.getElementById("keyword").value.trim().toLowerCase();
+
+  const filtered = matchData.filter(m => {
+    const matchesMonth = !month || m.date.slice(5, 7) === month;
+    const matchesResult = !result || m.result === result;
+    const text = `${m.opponent} ${m.venue}`.toLowerCase();
+    const matchesKeyword = !keyword || text.includes(keyword);
+    return matchesMonth && matchesResult && matchesKeyword;
   });
-  tbody.append(tr);
- });
- document.getElementById('count').textContent=`${filtered.length}試合を表示（全${games.length}試合）`;
- document.getElementById('empty').hidden=filtered.length!==0;
+
+  const wins = filtered.filter(m => m.result === "勝").length;
+  const losses = filtered.filter(m => m.result === "負").length;
+  const draws = filtered.filter(m => m.result === "分").length;
+  const decided = wins + losses;
+
+  document.getElementById("total").textContent = filtered.length;
+  document.getElementById("wins").textContent = wins;
+  document.getElementById("losses").textContent = losses;
+  document.getElementById("rate").textContent =
+    decided ? Math.round(wins / decided * 100) + "%" : "—";
+  document.getElementById("count").textContent =
+    `${filtered.length}件の試合を表示（勝 ${wins}・負 ${losses}・分 ${draws}）`;
+
+  tbody.innerHTML = filtered.map(m => {
+    const cls = m.result === "勝" ? "win" :
+                m.result === "負" ? "loss" : "draw";
+    const date = m.date.replaceAll("-", "/");
+    const detail = m.url
+      ? `<a class="detail" href="${escapeHtml(m.url)}" target="_blank" rel="noopener">詳細</a>`
+      : "—";
+
+    return `<tr>
+      <td>${escapeHtml(date)}</td>
+      <td>${escapeHtml(m.opponent)}</td>
+      <td class="score">${escapeHtml(m.score)}</td>
+      <td><span class="result ${cls}">${escapeHtml(m.result)}</span></td>
+      <td>${escapeHtml(m.venue)}</td>
+      <td>${detail}</td>
+    </tr>`;
+  }).join("");
+
+  document.getElementById("empty").hidden = filtered.length !== 0;
 }
-search.addEventListener('input',render);
-month.addEventListener('change',render);
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+["month", "result", "keyword"].forEach(id => {
+  document.getElementById(id).addEventListener("input", render);
+});
+
 render();
 </script>
 </body>
