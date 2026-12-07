@@ -254,6 +254,23 @@ a {
   margin-top: 8px;
 }
 
+.sheet-wrap {
+  margin-top: 15px;
+  background: #f7f9fc;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.sheet-frame {
+  display: block;
+  width: 100%;
+  min-width: 700px;
+  border: 1px solid #d9e1ec;
+  border-radius: 4px;
+  background: white;
+}
+
 .no-result {
   color: #8794a6;
   font-size: 13px;
@@ -533,6 +550,14 @@ const tournaments = [
     result: "谷端ジュニア優勝！！",
     image: "https://i.gyazo.com/b61facd3a7e84fa0cc9ca1f28575374f.png",
     champion: true
+  },
+  {
+    title: "浮間リーグ",
+    result: "【リーグ戦の順位の決定】勝数、勝率、直接対戦時の勝敗（勝利チームが上位）、試合数の多い順の優先で決定し、決しない場合は同順位とする。",
+    sheets: [
+      { src: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUiHgdgxNm54MJ50SVGEK1KPC8DkNJSCFbH-ABwZ-31QCBgdL1h1rdQ5WE1la1kOroDbABFLd2zaZO/pubhtml?gid=561649481&single=true&headers=false&range=C42:BK81", height: 875 },
+      { src: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUiHgdgxNm54MJ50SVGEK1KPC8DkNJSCFbH-ABwZ-31QCBgdL1h1rdQ5WE1la1kOroDbABFLd2zaZO/pubhtml?gid=1877955613&single=true&widget=true&headers=false&range=C32:AV61", height: 650 }
+    ]
   }
 ];
 
@@ -607,11 +632,28 @@ tournaments.forEach((item, index) => {
 
     bracket.appendChild(caption);
     body.appendChild(bracket);
-  } else {
+  } else if (!item.sheets) {
     const note = document.createElement("p");
     note.className = "no-result";
     note.textContent = "トーナメント表の画像はありません。";
     body.appendChild(note);
+  }
+
+  if (item.sheets) {
+    item.sheets.forEach((sheet) => {
+      const wrap = document.createElement("div");
+      wrap.className = "sheet-wrap";
+
+      const frame = document.createElement("iframe");
+      frame.src = sheet.src;
+      frame.className = "sheet-frame";
+      frame.style.height = sheet.height + "px";
+      frame.loading = "lazy";
+      frame.title = item.title + " 星取表";
+
+      wrap.appendChild(frame);
+      body.appendChild(wrap);
+    });
   }
 
   article.appendChild(body);
