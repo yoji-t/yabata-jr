@@ -4,427 +4,551 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>谷端ジュニア｜2026年試合結果</title>
+<meta name="description" content="東京都北区の少年野球チーム、谷端ジュニアの高学年試合結果一覧。2026年の公式戦・練習試合の記録です。">
+<title>谷端ジュニア｜試合結果</title>
+
 <style>
 :root {
-  --navy:#17365d;
-  --blue:#245b91;
-  --bg:#f3f6fa;
-  --green:#16834a;
-  --red:#d94343;
-  --orange:#d18b20;
+  --navy: #12345a;
+  --blue: #1769aa;
+  --light: #f3f6fa;
+  --green: #16834b;
+  --red: #d74747;
+  --gray: #64748b;
 }
-* { box-sizing:border-box; }
+
+* { box-sizing: border-box; }
+
 body {
-  margin:0;
-  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",
-  "Yu Gothic",Meiryo,sans-serif;
-  background:var(--bg);
-  color:#263445;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", "Yu Gothic", Meiryo, sans-serif;
+  background: var(--light);
+  color: #263445;
+  line-height: 1.6;
 }
-header {
-  background:linear-gradient(135deg,#17365d,#28669d);
-  color:white;
-  padding:35px 18px;
-  text-align:center;
-}
-header h1 { margin:12px 0 8px; font-size:27px; }
-header p { margin:0; opacity:.9; font-size:14px; }
-.home {
-  display:inline-block;
-  background:white;
-  color:var(--navy);
-  text-decoration:none;
-  padding:10px 17px;
-  border-radius:7px;
-  font-weight:bold;
-  font-size:14px;
-}
-.home:hover { background:#e8eef5; }
+
 .container {
-  max-width:1100px;
-  margin:25px auto;
-  padding:0 15px;
+  max-width: 1100px;
+  margin: auto;
+  padding: 18px;
 }
+
+/* ホームリンク */
+.home-link {
+  display: inline-block;
+  background: white;
+  color: var(--navy);
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  border: 1px solid #dce3ec;
+  margin-bottom: 18px;
+}
+
+.home-link:hover {
+  background: #eaf2fb;
+}
+
+/* ヘッダー */
+header {
+  background: linear-gradient(135deg, #12345a, #2477b9);
+  color: white;
+  padding: 38px 20px;
+  text-align: center;
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+
+header h1 {
+  font-size: 30px;
+  margin: 0 0 8px;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin: 0;
+  opacity: .9;
+}
+
+/* 成績 */
 .stats {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-  margin-bottom:22px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
 }
+
 .stat {
-  background:white;
-  border-radius:10px;
-  padding:17px 8px;
-  text-align:center;
-  box-shadow:0 2px 8px #0000000a;
+  background: white;
+  padding: 18px 10px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #00000008;
 }
-.stat small { color:#687789; display:block; }
+
 .stat strong {
-  display:block;
-  font-size:27px;
-  margin-top:5px;
-  color:var(--navy);
+  display: block;
+  font-size: 29px;
+  font-weight: 800;
 }
-.section-title {
-  font-size:20px;
-  color:var(--navy);
-  border-left:5px solid #28669d;
-  padding-left:12px;
-  margin:28px 0 15px;
+
+.stat span {
+  font-size: 13px;
+  color: #718096;
 }
+
+.win-number { color: var(--green); }
+.lose-number { color: var(--red); }
+.draw-number { color: var(--gray); }
+
+/* 検索 */
+.search-area {
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.search-area h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
 .controls {
-  background:white;
-  padding:15px;
-  border-radius:10px;
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:15px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
 }
-input,select {
-  padding:11px;
-  border:1px solid #ccd5df;
-  border-radius:6px;
-  font-size:14px;
-  background:white;
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5deea;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
 }
-input { flex:1; min-width:180px; }
-select { min-width:120px; }
-.table-wrap {
-  overflow-x:auto;
-  background:white;
-  border-radius:10px;
-  box-shadow:0 2px 8px #0000000a;
+
+/* 試合一覧 */
+.section-title {
+  font-size: 21px;
+  color: var(--navy);
+  border-left: 5px solid var(--blue);
+  padding-left: 12px;
+  margin: 28px 0 14px;
 }
-table {
-  width:100%;
-  border-collapse:collapse;
-  min-width:700px;
-  font-size:14px;
+
+.result-count {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 12px;
 }
-th {
-  background:#e8eef5;
-  color:var(--navy);
-  padding:13px 10px;
-  text-align:left;
-  white-space:nowrap;
+
+.match-list {
+  display: grid;
+  gap: 10px;
 }
-td {
-  padding:12px 10px;
-  border-bottom:1px solid #edf0f4;
+
+.match {
+  display: grid;
+  grid-template-columns: 105px 1fr 100px;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #e5eaf0;
+  transition: transform .15s;
 }
-tr:hover td { background:#f7faff; }
+
+.match:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #0000000c;
+}
+
+.date {
+  font-weight: bold;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.game-info {
+  min-width: 0;
+}
+
+.opponent {
+  font-size: 17px;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.tournament {
+  font-size: 13px;
+  color: #718096;
+  margin-top: 3px;
+}
+
+.venue {
+  font-size: 12px;
+  color: #8491a2;
+  margin-top: 3px;
+}
+
+.score-area {
+  text-align: center;
+}
+
 .score {
-  font-weight:bold;
-  font-size:16px;
-  white-space:nowrap;
+  font-size: 23px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #263445;
 }
-.result {
-  display:inline-block;
-  padding:4px 10px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold;
+
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-top: 4px;
 }
-.win { background:#e3f5e9;color:#16834a; }
-.lose { background:#fde9e9;color:#d94343; }
-.draw { background:#fff3dc;color:#b47b17; }
-.match-link {
-  color:#245b91;
-  text-decoration:none;
-  font-weight:600;
+
+.win {
+  background: #e4f5eb;
+  color: #16834b;
 }
-.match-link:hover { text-decoration:underline; }
-.no-data {
-  text-align:center;
-  padding:30px;
-  color:#888;
+
+.lose {
+  background: #fdeaea;
+  color: #d74747;
 }
+
+.draw {
+  background: #edf0f4;
+  color: #64748b;
+}
+
+.match a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.no-result {
+  background: white;
+  text-align: center;
+  padding: 35px;
+  border-radius: 10px;
+  color: #718096;
+  display: none;
+}
+
 footer {
-  text-align:center;
-  padding:30px 15px;
-  color:#8290a0;
-  font-size:12px;
+  text-align: center;
+  color: #8793a2;
+  font-size: 12px;
+  padding: 30px 10px;
 }
-@media(max-width:600px) {
-  header h1 { font-size:22px; }
-  .stats { grid-template-columns:repeat(2,1fr); }
-  .stat strong { font-size:24px; }
-  .container { padding:0 10px; }
+
+@media(max-width:650px) {
+  .container { padding: 12px; }
+
+  header { padding: 30px 12px; }
+
+  header h1 { font-size: 24px; }
+
+  .stats { grid-template-columns: repeat(2, 1fr); }
+
+  .controls { grid-template-columns: 1fr; }
+
+  .match {
+    grid-template-columns: 1fr auto;
+    gap: 5px 10px;
+    padding: 13px;
+  }
+
+  .date {
+    grid-column: 1 / -1;
+    font-size: 12px;
+  }
+
+  .opponent { font-size: 15px; }
+
+  .score { font-size: 21px; }
+
+  .score-area {
+    grid-column: 2;
+    grid-row: 2 / 4;
+  }
 }
+
 </style>
 </head>
+
 <body>
 
+<div class="container">
+
+<!-- ホームへ戻る -->
+<a class="home-link"
+   href="https://yoji-t.github.io/yabata-jr/">
+   ← ホームへ戻る
+</a>
+
 <header>
-  <a class="home" href="https://yoji-t.github.io/yabata-jr/">
-    ← ホームへ戻る
-  </a>
-  <h1>谷端ジュニア 試合結果</h1>
-  <p>2026年 高学年（4〜6年生）</p>
-  <p>一戦一戦の積み重ねを記録しています</p>
+  <h1>⚾ 谷端ジュニア</h1>
+  <p>2026年 高学年（4〜6年生）試合結果</p>
 </header>
 
-<main class="container">
-
-  <h2 class="section-title">2026年 試合成績</h2>
-
-  <div class="stats">
-    <div class="stat">
-      <small>総試合数</small>
-      <strong id="total">0</strong>
-    </div>
-    <div class="stat">
-      <small>勝利</small>
-      <strong id="wins" style="color:#16834a">0</strong>
-    </div>
-    <div class="stat">
-      <small>敗戦</small>
-      <strong id="losses" style="color:#d94343">0</strong>
-    </div>
-    <div class="stat">
-      <small>勝率</small>
-      <strong id="rate">0%</strong>
-    </div>
+<!-- 成績集計 -->
+<section class="stats">
+  <div class="stat">
+    <strong id="total">113</strong>
+    <span>登録試合数</span>
   </div>
+  <div class="stat">
+    <strong class="win-number" id="wins">91</strong>
+    <span>勝利</span>
+  </div>
+  <div class="stat">
+    <strong class="lose-number" id="losses">21</strong>
+    <span>敗戦</span>
+  </div>
+  <div class="stat">
+    <strong class="draw-number" id="draws">1</strong>
+    <span>引き分け</span>
+  </div>
+</section>
 
-  <h2 class="section-title">試合一覧</h2>
-
+<!-- 検索・絞り込み -->
+<section class="search-area">
+  <h2>🔎 試合結果を検索</h2>
   <div class="controls">
-    <input type="search" id="search"
-      placeholder="大会名・対戦相手・試合場所で検索">
-    <select id="filter">
+    <input type="search" id="keyword"
+      placeholder="対戦相手・大会名・球場で検索">
+
+    <select id="resultFilter">
       <option value="all">すべての試合</option>
       <option value="勝ち">勝ち</option>
       <option value="負け">負け</option>
       <option value="引き分け">引き分け</option>
     </select>
   </div>
+</section>
 
-  <p id="count" style="font-size:13px;color:#687789"></p>
+<h2 class="section-title">試合結果一覧</h2>
+<div class="result-count" id="resultCount"></div>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>日付</th>
-          <th>大会・試合</th>
-          <th>対戦相手</th>
-          <th>スコア</th>
-          <th>結果</th>
-          <th>試合場所</th>
-        </tr>
-      </thead>
-      <tbody id="matches"></tbody>
-    </table>
-  </div>
+<div class="match-list" id="matchList"></div>
 
-</main>
+<div class="no-result" id="noResult">
+  該当する試合はありません。
+</div>
 
 <footer>
-  谷端ジュニア｜2026年 高学年試合結果
-  <br>試合結果の記録はNotionの登録内容に基づいています。
+  <p>東京都北区 少年野球チーム 谷端ジュニア</p>
+  <p>試合結果はNotionの登録データをもとに掲載しています。</p>
 </footer>
 
+</div>
+
 <script>
-// [日付, 試合名, 対戦相手, スコア, 結果, 試合場所, NotionページID]
-const data = [
-["2025/11/24","滝野川大会新人戦","豊島堀船","6-0","勝ち","北区中央公園","2a74483132d380b99f41cc5a0f4b53c6"],
-["2025/11/30","練習試合","豊島堀船","12-0","勝ち","新荒川大橋野球場","2bc4483132d380289d11c8fa6aa3239b"],
-["2025/12/06","滝野川大会新人戦","新田ファイヤーズ","9-2","勝ち","北区中央公園","2c24483132d3807f9942c6741c59eabd"],
-["2025/12/07","滝野川大会新人戦","BBC","10-3","勝ち","北区中央公園","2c24483132d3807f9903e802f0b2af52"],
-["2025/12/21","クリスマスカップ","深川ジャイアンツ","0−3","負け","新荒川大橋野球場","2d14483132d38081b908d2b605a796bd"],
-["2026/01/11","練習試合","駒込ベアーズ","23-3","勝ち","西新井緑地野球場","2f64483132d38075a04dc4d1bb79afd8"],
-["2026/01/12","練習試合①","台東ジャニーズ","9-3","勝ち","東白髭公園野球場","2f64483132d380aaa7fde7fdba1fefd2"],
-["2026/01/12","練習試合②","台東ジャニーズ","5-2","勝ち","東白髭公園野球場","2f64483132d380bd99e4d8ef443b151c"],
-["2026/01/18","練習試合①","成増第二ライオンズ","6-1","勝ち","戸田橋野球場","2f64483132d380c197d0c4f173053f89"],
-["2026/01/18","練習試合②","成増第二ライオンズ","5-2","勝ち","戸田橋野球場","2f64483132d380079abaca6e205151f0"],
-["2026/01/24","ナガセケンコー杯","高島エイト","4-3","勝ち","多摩川緑地野球場","2f64483132d38092ad09d1f270ba1d03"],
-["2026/01/25","練習試合","中村ウィンズ","4-1","勝ち","新荒川大橋野球場","2f64483132d38020bbe4c18378772167"],
-["2026/01/31","練習試合①","西千タイガース","7-0","勝ち","西新井緑地野球場","2f94483132d380d0990fe275d7143647"],
-["2026/01/31","練習試合②","西千タイガース","5-1","勝ち","西新井緑地野球場","2f94483132d380988900ed5148224db1"],
-["2026/02/01","練習試合①","ジュニアヤンガース","6-5","勝ち","豊島五丁目グリーンスポーツ広場","2fa4483132d38096bed2f77911945c46"],
-["2026/02/01","練習試合②","ジュニアヤンガース","3-2","勝ち","豊島五丁目グリーンスポーツ広場","2fa4483132d3803ca3a9c5c54b74c291"],
-["2026/02/07","練習試合①","扇ターキーズ","3-2","勝ち","川口市東スポーツセンター","3004483132d380b3a8f8dd176baf1737"],
-["2026/02/07","練習試合②","扇ターキーズ","14-0","勝ち","川口市東スポーツセンター","3004483132d3800aaf0be2f14e6238de"],
-["2026/02/14","練習試合","東京ウイング","4-5","負け","多摩川緑地野球場","3094483132d3806f86acdee55af0bc1b"],
-["2026/02/15","練習試合①","フェニックス","8-0","勝ち","西新井緑地野球場","3094483132d38077b08ec154150911f0"],
-["2026/02/15","練習試合②","フェニックス","6-0","勝ち","西新井緑地野球場","3094483132d380f58ee7d7b1ccb2b17a"],
-["2026/02/21","東京都城北少年野球大会","成増第二ライオンズ","8-0","勝ち","戸田橋野球場","30e4483132d38083a593f42b0b0185c6"],
-["2026/02/22","くりくり少年野球大会","王子ドルフィンズ","9-0","勝ち","新荒川大橋野球場","3114483132d3801ea76bdc1a9ad76daf"],
-["2026/02/22","ナガセケンコー杯","鷺宮スタージョーズ","3-10","負け","多摩川緑地野球場","3114483132d38054810bc08fe91c7467"],
-["2026/03/07","ミズノベースボールドリームカップ","玉川ラプターズ","9-1","勝ち","新荒川大橋野球場","31f4483132d3805b8ee4e31ca25ea12a"],
-["2026/03/07","練習試合","玉川ラプターズ","13-2","勝ち","新荒川大橋野球場","31f4483132d380fe9efbfefbf08d56bb"],
-["2026/03/08","北区大会","豊島堀船","5-3","勝ち","新荒川大橋野球場","31f4483132d380d1a80ae3ac2af7c231"],
-["2026/03/14","年中夢球杯","青梅ドラゴンズ","7-3","勝ち","新荒川大橋野球場","33b4483132d3804699b9e9c36e8e2acb"],
-["2026/03/14","練習試合","青梅ドラゴンズ","11-8","勝ち","新荒川大橋野球場","33b4483132d380eaa33bc21a690a44b3"],
-["2026/03/15","練習試合①","大塚ミスギホープ","8-0","勝ち","文京区立第一中学校","33b4483132d38061a8d8d6fd2f9d8e05"],
-["2026/03/15","練習試合②","大塚ミスギホープ","3-1","勝ち","文京区立第一中学校","33b4483132d38035b45fe3092b45e0b6"],
-["2026/03/20","北区大会","城北メッツ","9-2","勝ち","浮間子どもスポーツ広場","33b4483132d38059a210efad22ffb9df"],
-["2026/03/20","練習試合","仲宿ファイターズ","15-6","勝ち","戸田橋野球場","33c4483132d380c8b0aae98ef82107df"],
-["2026/03/21","東京都城北少年野球大会","大泉ファイターズ","10-0","勝ち","戸田橋野球場","33c4483132d380dd9db1d110181872eb"],
-["2026/03/22","北区大会","城北メッツ","4-3","勝ち","新荒川大橋野球場","33c4483132d380a194edc5726d8d6bcf"],
-["2026/03/29","東京都知事杯北区代表決定大会","諏訪クラブ","16−5","勝ち","新荒川大橋野球場","33c4483132d38079af38c9e941e5bbd7"],
-["2026/03/29","ミズノベースボールドリームカップ","清瀬レッドライオンズ","1−8","負け","豊島五丁目グリーンスポーツ広場","33c4483132d380ac92fcc82a283e3ffb"],
-["2026/04/04","年中夢球杯","船堀ダックスクラブ","11−0","勝ち","江戸川区臨海野球場","33c4483132d380349b0ccda6214ccbe4"],
-["2026/04/05","スポーツ少年団北区春季大会","十条イーグルス","9−0","勝ち","新荒川大橋野球場","33c4483132d380858638da14ffaeaaef"],
-["2026/04/05","東京都知事杯北区代表決定大会","西浮間イーグルス","15−1","勝ち","新荒川大橋野球場","33c4483132d3801f8061d9464de1a569"],
-["2026/04/11","東京都城北少年野球大会","リトルフィッシュ","4-3","勝ち","戸田橋野球場","33f4483132d380bdbc1ddf14e1929e04"],
-["2026/04/12","くりくり少年野球大会北区代表決定大会","城北メッツ","2-3","負け","新荒川大橋野球場","3414483132d3802f902cc5dba17fb2c3"],
-["2026/04/12","スポーツ少年団北区春季大会","赤西ナイン","13-2","勝ち","新荒川大橋野球場","3414483132d3805ca46fd269844fade0"],
-["2026/04/18","浮間リーグ","諏訪クラブ","8-1","勝ち","浮間子どもスポーツ広場","3474483132d3809aaaafe3e9ca9c5a5a"],
-["2026/04/19","東京都知事杯北区代表決定大会","城北メッツ","7-2","勝ち","新荒川大橋野球場","3474483132d3807c8f86d36890ad26fc"],
-["2026/04/26","東京都知事杯北区代表決定大会","BBC","9-2","勝ち","新荒川大橋野球場","3514483132d3806386cbf76ed3eefcdb"],
-["2026/04/29","ジャビットカップ北区代表決定大会","西浮間イーグルス","12-6","勝ち","新荒川大橋野球場","3514483132d3808eaf27e4d1f4d721db"],
-["2026/05/02","宮本慎也杯","旗の台クラブ","0-6","負け","大井埠頭海浜公園野球場","3594483132d3805494a3fd044f0f6208"],
-["2026/05/02","練習試合","旗の台クラブ","3-5","負け","大井埠頭海浜公園野球場","3594483132d380f59c0ff40ee882cdd5"],
-["2026/05/03","浮間リーグ","若木ベースボールクラブ","11-2","勝ち","浮間子どもスポーツ広場","3594483132d38022809ddbc70766d781"],
-["2026/05/03","浮間リーグ","桜川ドリームス","9-6","勝ち","浮間子どもスポーツ広場","3594483132d380da8006e5a8f30d1854"],
-["2026/05/06","志茂大会","王子ドルフィンズ","10-0","勝ち","新荒川大橋野球場","3594483132d380c1ba54f5cc5bf4f5b6"],
-["2026/05/09","年中夢球杯","百草台フェニックス","1-3","負け","百草台運動広場","35d4483132d38077ad50d3fda5fa021b"],
-["2026/05/09","東京都城北少年野球大会","西千タイガース","4-1","勝ち","戸田橋野球場","35d4483132d380b996e9ca46969cacea"],
-["2026/05/10","スポーツ少年団城北ブロック大会","舎人スポーツ少年団","20-0","勝ち","江北橋右岸野球場","35d4483132d380b88aede8ebf51b189e"],
-["2026/05/17","マクドナルド・トーナメント","四谷スワローズ","8-6","勝ち","郷土の森野球場","3634483132d3808fb580e594b7fd25e2"],
-["2026/05/23","浮間リーグ","長後ベアーズ","10-1","勝ち","浮間子どもスポーツ広場","36a4483132d380c183addb3601358746"],
-["2026/05/23","浮間リーグ","オール中台","9-0","勝ち","浮間子どもスポーツ広場","36a4483132d380d8b546d343fb5efb66"],
-["2026/05/24","マクドナルドトーナメント","清瀬レッドライオンズ","6-0","勝ち","郷土の森野球場","36a4483132d380deab55cd90d3df4277"],
-["2026/05/30","志茂大会","西浮間イーグルス","5-4","勝ち","新荒川大橋野球場","3734483132d380b09b65c836614b6c8f"],
-["2026/05/31","マクドナルドトーナメント","国立シャークス","11-12","負け","郷土の森野球場","3734483132d380b6af6be9b4074ef4e7"],
-["2026/06/06","志茂大会","BBC","14-0","勝ち","新荒川大橋野球場","3784483132d3803bb1a4f4151e1cf98d"],
-["2026/06/07","ジャビットカップ北区代表決定大会","諏訪クラブ","7-0","勝ち","新荒川大橋野球場","3784483132d38001ba43d456e2addc25"],
-["2026/06/14","東京都知事杯","十八軒アトムズ","7-4","勝ち","八王子滝ガ原野球場","37f4483132d3807893eefe6f4ed71206"],
-["2026/06/21","東京都知事杯","いずみスワローズ","4-5","負け","八王子滝ガ原野球場","38e4483132d380919f01df1755de2a26"],
-["2026/06/28","ジャビットカップ北区代表決定大会","マッハブレーブス","3-1","勝ち","新荒川大橋野球場","38e4483132d380c69558f6b1e49a8230"],
-["2026/06/28","浮間大会","BBC","8-3","勝ち","浮間子どもスポーツ広場","38e4483132d3802c994df5555c9c0e15"],
-["2026/07/04","志茂大会","豊島堀船","3-2","勝ち","新荒川大橋野球場","3934483132d380219dcad517a8b040ae"],
-["2026/07/04","滝野川大会","稲田クラブ","19-1","勝ち","北区中央公園","3934483132d3800981c8cec933094099"],
-["2026/07/05","ジャビットカップ北区代表決定大会","豊島堀船","2-1","勝ち","新荒川大橋野球場","3944483132d380d580c6cc96031e4cc6"],
-["2026/07/05","滝野川大会","城北メッツ","5-6","負け","北区中央公園","3944483132d380db8d84c164642586f3"],
-["2026/07/11","東京都城北少年野球大会","旭町野球クラブ","3−4","負け","戸田橋野球場","39f4483132d3808f88c3d40998fc3c99"],
-["2026/07/11","東京都城北少年野球大会","竹仲","3−9","負け","戸田橋野球場","39f4483132d380cbba54f9936ee3bc97"],
-["2026/07/12","東京都学童選抜野球大会","墨田選抜","1−1(2−1)","勝ち","錦糸公園野球場","39f4483132d3803f82fee14977a032b3"],
-["2026/07/19","東京都学童選抜野球大会","世田谷選抜","6-4","勝ち","錦糸公園野球場","3a54483132d3804e9385d5ba4022a557"],
-["2026/07/19","東京都学童選抜野球大会","中央選抜","7-0","勝ち","錦糸公園野球場","3a54483132d380c99f70e41657e01988"],
-["2026/07/20","東京都学童選抜野球大会","江東選抜","10-2","勝ち","東白髭公園野球場","3a54483132d38083bdecff3bdb3654ae"],
-["2026/07/20","東京都学童選抜野球大会","江戸川選抜","1-2","負け","東白髭公園野球場","3a54483132d380488402e4049a1a633d"],
-["2026/07/25","オールジャパンベースボールリーグ","マッハブレーブス","9-5","勝ち","戸田橋野球場","3ad4483132d380dfb860ef3b720c2137"],
-["2026/07/26","オールジャパンベースボールリーグ","新田ファイヤーズ","16-2","勝ち","鹿浜橋右岸","3ad4483132d380a281d2f5bff386ed91"],
-["2026/08/08","ジャビットカップチャンピオン大会","中野島あけぼの","9-6","勝ち","三鷹大沢総合グラウンド","3b94483132d380fbb769da2bf2b5963a"],
-["2026/08/09","ジャビットカップチャンピオン大会","下麻岡少年野球部","9-8","勝ち","三鷹大沢総合グラウンド","3b94483132d380779a54ce56b6dde3d1"],
-["2026/08/14","練習試合","東桂少年野球部","14-3","勝ち","住吉球場","3c84483132d380a683a5d9e8fd20b2a7"],
-["2026/08/22","ジャビットカップチャンピオン大会","つくしシャークス","2-3","負け","夢の島野球場","3c84483132d38049a9a8c30fbf3dc505"],
-["2026/08/23","練習試合","中台クラブ","8-3","勝ち","板橋城北野球場","3c84483132d380d187d6efa03e20ecaa"],
-["2026/08/29","浮間リーグ","豊島堀船","18-0","勝ち","浮間子どもスポーツ広場","3cd4483132d380d6a827ca310ea97255"],
-["2026/08/30","浮間リーグ","BBC","8-1","勝ち","浮間子どもスポーツ広場","3cd4483132d3805e8b82d2d3cf49473c"],
-["2026/08/30","浮間リーグ","赤西ナイン","7-1","勝ち","浮間子どもスポーツ広場","3cd4483132d380eeafebccf32d53610d"],
-["2026/09/22","北区秋季大会","西浮間イーグルス","9-2","勝ち","新荒川大橋野球場","3ed4483132d380f59cc4ee55a411eae1"],
-["2026/09/22","浮間リーグ","戸ニ小ジャガース","6-0","勝ち","浮間子どもスポーツ広場","3ed4483132d380ad8d61d87d72930919"],
-["2026/09/23","志茂大会","稲田クラブ","7-0","勝ち","新荒川大橋野球場","3ed4483132d38041a4c2e6a09e260dbd"],
-["2026/09/27","北区秋季大会","豊島堀船","0-4","負け","新荒川大橋野球場","3ed4483132d3800bbd70fbdb58e0fde8"],
-["2026/10/03","志茂大会","飛鳥ジュニア","9-0","勝ち","新荒川大橋野球場","3f94483132d3809695aace82bdae90aa"],
-["2026/10/04","北区秋季大会","ブルースカイズ","3-1","勝ち","新荒川大橋野球場","3ef4483132d3806a9ca5ef9c50109ae4"],
-["2026/10/04","浮間リーグ","高島平セブンスターズ","6-1","勝ち","浮間子どもスポーツ広場","3f94483132d380a69108ee200c637d17"],
-["2026/10/10","赤羽大会","マッハブレーブス","9-8","勝ち","赤羽自然観察公園","3f94483132d380c68a09f1ad8e26f872"],
-["2026/10/10","志茂大会","BBC","10-1","勝ち","新荒川大橋野球場","3f94483132d380af8123e5971ba8e98f"],
-["2026/10/11","赤羽大会","豊島堀船","6-7","負け","赤羽自然観察公園","3f94483132d3806ba032fdb91c72ae11"],
-["2026/10/12","練習試合","中台クラブ","5-3","勝ち","板橋城北野球場","3f94483132d380a4b68bc337e69569b1"],
-["2026/10/18","東京都スポーツ少年団大会","高円寺メイト","2-9","負け","篠崎公園野球場","3fe4483132d38058ab83f0c285acbebc"],
-["2026/10/18","東京都城北少年野球大会","梶山レッドスターズ","10-3","勝ち","戸田橋野球場","3fe4483132d380d19cbef25be6027926"],
-["2026/11/01","ジュニア大会","飛鳥ジュニア","7-0","勝ち","新荒川大橋野球場","40b4483132d38055b5d4d874c7385778"],
-["2026/11/01","練習試合","豊島堀船","5-4","勝ち","新荒川大橋野球場","40b4483132d3804a817ce2908a836566"],
-["2026/11/03","志茂大会","マッハブレーブス","4-0","勝ち","新荒川大橋野球場","40e4483132d3806c8a67fd69db251bc1"],
-["2026/11/07","練習試合①","元加賀","7-6","勝ち","夢の島野球場","4114483132d38030af96d21be12b2fd1"],
-["2026/11/07","練習試合②","元加賀","5-5","引き分け","夢の島野球場","4124483132d3804c90e1f83aa6afd38e"],
-["2026/11/08","練習試合①","小松フェニックス","4-5","負け","四ツ木橋野球場","4124483132d380b38594e868c0653c21"],
-["2026/11/08","練習試合②","小松フェニックス","2-7","負け","四ツ木橋野球場","4124483132d38063a674f93a8d0edbb0"],
-["2026/11/15","北区ジュニア大会","稲田クラブ","9-0","勝ち","北区中央公園","4194483132d380939bdfe25a46f8a07b"],
-["2026/11/22","台東区都知事杯","馬込ジャガーズ","2-4","負け","リバーサイドスポーツセンター","4214483132d380f68adfce403b75461b"],
-["2026/11/23","浮間大会","マッハブレーブス","10-0","勝ち","浮間子どもスポーツ広場","4214483132d38086989cd0d92b4bdc70"],
-["2026/11/29","北区ジュニア大会","BBC","9-1","勝ち","新荒川大橋野球場","4284483132d38042b96fd1f7421a4160"]
+
+// [日付, 大会・試合名, 対戦相手, スコア, 勝敗, 球場, Notion URL]
+const games = [
+["2025-11-24","滝野川大会新人戦","豊島堀船","6-0","勝ち","北区中央公園","https://app.notion.com/p/2a74483132d380b99f41cc5a0f4b53c6"],
+["2025-11-30","練習試合","豊島堀船","12-0","勝ち","新荒川大橋野球場","https://app.notion.com/p/2bc4483132d380289d11c8fa6aa3239b"],
+["2025-12-06","滝野川大会新人戦","新田ファイヤーズ","9-2","勝ち","北区中央公園","https://app.notion.com/p/2c24483132d3807f9942c6741c59eabd"],
+["2025-12-07","滝野川大会新人戦","BBC","10-3","勝ち","北区中央公園","https://app.notion.com/p/2c24483132d3807f9903e802f0b2af52"],
+["2025-12-21","クリスマスカップ","深川ジャイアンツ","0−3","負け","新荒川大橋野球場","https://app.notion.com/p/2d14483132d38081b908d2b605a796bd"],
+["2026-01-11","練習試合","駒込ベアーズ","23-3","勝ち","西新井緑地野球場","https://app.notion.com/p/2f64483132d38075a04dc4d1bb79afd8"],
+["2026-01-12","練習試合①","台東ジャニーズ","9-3","勝ち","東白髭公園野球場","https://app.notion.com/p/2f64483132d380aaa7fde7fdba1fefd2"],
+["2026-01-12","練習試合②","台東ジャニーズ","5-2","勝ち","東白髭公園野球場","https://app.notion.com/p/2f64483132d380bd99e4d8ef443b151c"],
+["2026-01-18","練習試合①","成増第二ライオンズ","6-1","勝ち","戸田橋野球場","https://app.notion.com/p/2f64483132d380c197d0c4f173053f89"],
+["2026-01-18","練習試合②","成増第二ライオンズ","5-2","勝ち","戸田橋野球場","https://app.notion.com/p/2f64483132d380079abaca6e205151f0"],
+["2026-01-24","ナガセケンコー杯","高島エイト","4-3","勝ち","多摩川緑地野球場","https://app.notion.com/p/2f64483132d38092ad09d1f270ba1d03"],
+["2026-01-25","練習試合","中村ウィンズ","4-1","勝ち","新荒川大橋野球場","https://app.notion.com/p/2f64483132d38020bbe4c18378772167"],
+["2026-01-31","練習試合①","西千タイガース","7-0","勝ち","西新井緑地野球場","https://app.notion.com/p/2f94483132d380d0990fe275d7143647"],
+["2026-01-31","練習試合②","西千タイガース","5-1","勝ち","西新井緑地野球場","https://app.notion.com/p/2f94483132d380988900ed5148224db1"],
+["2026-02-01","練習試合①","ジュニアヤンガース","6-5","勝ち","豊島五丁目グリーンスポーツ広場","https://app.notion.com/p/2fa4483132d38096bed2f77911945c46"],
+["2026-02-01","練習試合②","ジュニアヤンガース","3-2","勝ち","豊島五丁目グリーンスポーツ広場","https://app.notion.com/p/2fa4483132d3803ca3a9c5c54b74c291"],
+["2026-02-07","練習試合①","扇ターキーズ","3-2","勝ち","川口市東スポーツセンター","https://app.notion.com/p/3004483132d380b3a8f8dd176baf1737"],
+["2026-02-07","練習試合②","扇ターキーズ","14-0","勝ち","川口市東スポーツセンター","https://app.notion.com/p/3004483132d3800aaf0be2f14e6238de"],
+["2026-02-14","練習試合","東京ウイング","4-5","負け","多摩川緑地野球場","https://app.notion.com/p/3094483132d3806f86acdee55af0bc1b"],
+["2026-02-15","練習試合①","フェニックス","8-0","勝ち","西新井緑地野球場","https://app.notion.com/p/3094483132d38077b08ec154150911f0"],
+["2026-02-15","練習試合②","フェニックス","6-0","勝ち","西新井緑地野球場","https://app.notion.com/p/3094483132d380f58ee7d7b1ccb2b17a"],
+["2026-02-21","東京都城北少年野球大会","成増第二ライオンズ","8-0","勝ち","戸田橋野球場","https://app.notion.com/p/30e4483132d38083a593f42b0b0185c6"],
+["2026-02-22","くりくり少年野球大会","王子ドルフィンズ","9-0","勝ち","新荒川大橋野球場","https://app.notion.com/p/3114483132d3801ea76bdc1a9ad76daf"],
+["2026-02-22","ナガセケンコー杯","鷺宮スタージョーズ","3-10","負け","多摩川緑地野球場","https://app.notion.com/p/3114483132d38054810bc08fe91c7467"],
+["2026-03-07","ミズノベースボールドリームカップ","玉川ラプターズ","9-1","勝ち","新荒川大橋野球場","https://app.notion.com/p/31f4483132d3805b8ee4e31ca25ea12a"],
+["2026-03-07","練習試合","玉川ラプターズ","13-2","勝ち","新荒川大橋野球場","https://app.notion.com/p/31f4483132d380fe9efbfefbf08d56bb"],
+["2026-03-08","北区大会","豊島堀船","5-3","勝ち","新荒川大橋野球場","https://app.notion.com/p/31f4483132d380d1a80ae3ac2af7c231"],
+["2026-03-14","年中夢球杯","青梅ドラゴンズ","7-3","勝ち","新荒川大橋野球場","https://app.notion.com/p/33b4483132d3804699b9e9c36e8e2acb"],
+["2026-03-14","練習試合","青梅ドラゴンズ","11-8","勝ち","新荒川大橋野球場","https://app.notion.com/p/33b4483132d380eaa33bc21a690a44b3"],
+["2026-03-15","練習試合①","大塚ミスギホープ","8-0","勝ち","文京区立第一中学校","https://app.notion.com/p/33b4483132d38061a8d8d6fd2f9d8e05"],
+["2026-03-15","練習試合②","大塚ミスギホープ","3-1","勝ち","文京区立第一中学校","https://app.notion.com/p/33b4483132d38035b45fe3092b45e0b6"],
+["2026-03-20","北区大会","城北メッツ","9-2","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/33b4483132d38059a210efad22ffb9df"],
+["2026-03-20","練習試合","仲宿ファイターズ","15-6","勝ち","戸田橋野球場","https://app.notion.com/p/33c4483132d380c8b0aae98ef82107df"],
+["2026-03-21","東京都城北少年野球大会","大泉ファイターズ","10-0","勝ち","戸田橋野球場","https://app.notion.com/p/33c4483132d380dd9db1d110181872eb"],
+["2026-03-22","北区大会","城北メッツ","4-3","勝ち","新荒川大橋野球場","https://app.notion.com/p/33c4483132d380a194edc5726d8d6bcf"],
+["2026-03-29","東京都知事杯北区代表決定大会","諏訪クラブ","16−5","勝ち","新荒川大橋野球場","https://app.notion.com/p/33c4483132d38079af38c9e941e5bbd7"],
+["2026-03-29","ミズノベースボールドリームカップ","清瀬レッドライオンズ","1−8","負け","豊島五丁目グリーンスポーツ広場","https://app.notion.com/p/33c4483132d380ac92fcc82a283e3ffb"],
+["2026-04-04","年中夢球杯","船堀ダックスクラブ","11−0","勝ち","江戸川区臨海野球場","https://app.notion.com/p/33c4483132d380349b0ccda6214ccbe4"],
+["2026-04-05","スポーツ少年団北区春季大会","十条イーグルス","9−0","勝ち","新荒川大橋野球場","https://app.notion.com/p/33c4483132d380858638da14ffaeaaef"],
+["2026-04-05","東京都知事杯北区代表決定大会","西浮間イーグルス","15−1","勝ち","新荒川大橋野球場","https://app.notion.com/p/33c4483132d3801f8061d9464de1a569"],
+["2026-04-11","東京都城北少年野球大会","リトルフィッシュ","4-3","勝ち","戸田橋野球場","https://app.notion.com/p/33f4483132d380bdbc1ddf14e1929e04"],
+["2026-04-12","くりくり少年野球大会北区代表決定大会","城北メッツ","2-3","負け","新荒川大橋野球場","https://app.notion.com/p/3414483132d3802f902cc5dba17fb2c3"],
+["2026-04-12","スポーツ少年団北区春季大会","赤西ナイン","13-2","勝ち","新荒川大橋野球場","https://app.notion.com/p/3414483132d3805ca46fd269844fade0"],
+["2026-04-18","浮間リーグ","諏訪クラブ","8-1","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/3474483132d3809aaaafe3e9ca9c5a5a"],
+["2026-04-19","東京都知事杯北区代表決定大会","城北メッツ","7-2","勝ち","新荒川大橋野球場","https://app.notion.com/p/3474483132d3807c8f86d36890ad26fc"],
+["2026-04-26","東京都知事杯北区代表決定大会","BBC","9-2","勝ち","新荒川大橋野球場","https://app.notion.com/p/3514483132d3806386cbf76ed3eefcdb"],
+["2026-04-29","ジャビットカップ北区代表決定大会","西浮間イーグルス","12-6","勝ち","新荒川大橋野球場","https://app.notion.com/p/3514483132d3808eaf27e4d1f4d721db"],
+["2026-05-02","宮本慎也杯","旗の台クラブ","0-6","負け","大井埠頭海浜公園野球場","https://app.notion.com/p/3594483132d3805494a3fd044f0f6208"],
+["2026-05-02","練習試合","旗の台クラブ","3-5","負け","大井埠頭海浜公園野球場","https://app.notion.com/p/3594483132d380f59c0ff40ee882cdd5"],
+["2026-05-03","浮間リーグ","若木ベースボールクラブ","11-2","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/3594483132d38022809ddbc70766d781"],
+["2026-05-03","浮間リーグ","桜川ドリームス","9-6","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/3594483132d380da8006e5a8f30d1854"],
+["2026-05-06","志茂大会","王子ドルフィンズ","10-0","勝ち","新荒川大橋野球場","https://app.notion.com/p/3594483132d380c1ba54f5cc5bf4f5b6"],
+["2026-05-09","年中夢球杯","百草台フェニックス","1-3","負け","百草台運動広場","https://app.notion.com/p/35d4483132d38077ad50d3fda5fa021b"],
+["2026-05-09","東京都城北少年野球大会","西千タイガース","4-1","勝ち","戸田橋野球場","https://app.notion.com/p/35d4483132d380b996e9ca46969cacea"],
+["2026-05-10","スポーツ少年団城北ブロック大会","舎人スポーツ少年団","20-0","勝ち","江北橋右岸野球場","https://app.notion.com/p/35d4483132d380b88aede8ebf51b189e"],
+["2026-05-17","マクドナルド・トーナメント","四谷スワローズ","8-6","勝ち","郷土の森野球場","https://app.notion.com/p/3634483132d3808fb580e594b7fd25e2"],
+["2026-05-23","浮間リーグ","長後ベアーズ","10-1","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/36a4483132d380c183addb3601358746"],
+["2026-05-23","浮間リーグ","オール中台","9-0","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/36a4483132d380d8b546d343fb5efb66"],
+["2026-05-24","マクドナルドトーナメント","清瀬レッドライオンズ","6-0","勝ち","郷土の森野球場","https://app.notion.com/p/36a4483132d380deab55cd90d3df4277"],
+["2026-05-30","志茂大会","西浮間イーグルス","5-4","勝ち","新荒川大橋野球場","https://app.notion.com/p/3734483132d380b09b65c836614b6c8f"],
+["2026-05-31","マクドナルドトーナメント","国立シャークス","11-12","負け","郷土の森野球場","https://app.notion.com/p/3734483132d380b6af6be9b4074ef4e7"],
+["2026-06-06","志茂大会","BBC","14-0","勝ち","新荒川大橋野球場","https://app.notion.com/p/3784483132d3803bb1a4f4151e1cf98d"],
+["2026-06-07","ジャビットカップ北区代表決定大会","諏訪クラブ","7-0","勝ち","新荒川大橋野球場","https://app.notion.com/p/3784483132d38001ba43d456e2addc25"],
+["2026-06-14","東京都知事杯","十八軒アトムズ","7-4","勝ち","八王子滝ガ原野球場","https://app.notion.com/p/37f4483132d3807893eefe6f4ed71206"],
+["2026-06-21","東京都知事杯","いずみスワローズ","4-5","負け","八王子滝ガ原野球場","https://app.notion.com/p/38e4483132d380919f01df1755de2a26"],
+["2026-06-28","ジャビットカップ北区代表決定大会","マッハブレーブス","3-1","勝ち","新荒川大橋野球場","https://app.notion.com/p/38e4483132d380c69558f6b1e49a8230"],
+["2026-06-28","浮間大会","BBC","8-3","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/38e4483132d3802c994df5555c9c0e15"],
+["2026-07-04","志茂大会","豊島堀船","3-2","勝ち","新荒川大橋野球場","https://app.notion.com/p/3934483132d380219dcad517a8b040ae"],
+["2026-07-04","滝野川大会","稲田クラブ","19-1","勝ち","北区中央公園","https://app.notion.com/p/3934483132d3800981c8cec933094099"],
+["2026-07-05","ジャビットカップ北区代表決定大会","豊島堀船","2-1","勝ち","新荒川大橋野球場","https://app.notion.com/p/3944483132d380d580c6cc96031e4cc6"],
+["2026-07-05","滝野川大会","城北メッツ","5-6","負け","北区中央公園","https://app.notion.com/p/3944483132d380db8d84c164642586f3"],
+["2026-07-11","東京都城北少年野球大会","旭町野球クラブ","3−4","負け","戸田橋野球場","https://app.notion.com/p/39f4483132d3808f88c3d40998fc3c99"],
+["2026-07-11","東京都城北少年野球大会","竹仲","3−9","負け","戸田橋野球場","https://app.notion.com/p/39f4483132d380cbba54f9936ee3bc97"],
+["2026-07-12","東京都学童選抜野球大会","墨田選抜","1−1(2−1)","勝ち","錦糸公園野球場","https://app.notion.com/p/39f4483132d3803f82fee14977a032b3"],
+["2026-07-19","東京都学童選抜野球大会","世田谷選抜","6-4","勝ち","錦糸公園野球場","https://app.notion.com/p/3a54483132d3804e9385d5ba4022a557"],
+["2026-07-19","東京都学童選抜野球大会","中央選抜","7-0","勝ち","錦糸公園野球場","https://app.notion.com/p/3a54483132d380c99f70e41657e01988"],
+["2026-07-20","東京都学童選抜野球大会","江東選抜","10-2","勝ち","東白髭公園野球場","https://app.notion.com/p/3a54483132d38083bdecff3bdb3654ae"],
+["2026-07-20","東京都学童選抜野球大会","江戸川選抜","1-2","負け","東白髭公園野球場","https://app.notion.com/p/3a54483132d380488402e4049a1a633d"],
+["2026-07-25","オールジャパンベースボールリーグ","マッハブレーブス","9-5","勝ち","戸田橋野球場","https://app.notion.com/p/3ad4483132d380dfb860ef3b720c2137"],
+["2026-07-26","オールジャパンベースボールリーグ","新田ファイヤーズ","16-2","勝ち","鹿浜橋右岸","https://app.notion.com/p/3ad4483132d380a281d2f5bff386ed91"],
+["2026-08-08","ジャビットカップチャンピオン大会","中野島あけぼの","9-6","勝ち","三鷹大沢総合グラウンド","https://app.notion.com/p/3b94483132d380fbb769da2bf2b5963a"],
+["2026-08-09","ジャビットカップチャンピオン大会","下麻岡少年野球部","9-8","勝ち","三鷹大沢総合グラウンド","https://app.notion.com/p/3b94483132d380779a54ce56b6dde3d1"],
+["2026-08-14","練習試合","東桂少年野球部","14-3","勝ち","住吉球場","https://app.notion.com/p/3c84483132d380a683a5d9e8fd20b2a7"],
+["2026-08-22","ジャビットカップチャンピオン大会","つくしシャークス","2-3","負け","夢の島野球場","https://app.notion.com/p/3c84483132d38049a9a8c30fbf3dc505"],
+["2026-08-23","練習試合","中台クラブ","8-3","勝ち","板橋城北野球場","https://app.notion.com/p/3c84483132d380d187d6efa03e20ecaa"],
+["2026-08-29","浮間リーグ","豊島堀船","18-0","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/3cd4483132d380d6a827ca310ea97255"],
+["2026-08-30","浮間リーグ","BBC","8-1","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/3cd4483132d3805e8b82d2d3cf49473c"],
+["2026-08-30","浮間リーグ","赤西ナイン","7-1","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/3cd4483132d380eeafebccf32d53610d"],
+["2026-09-22","北区秋季大会","西浮間イーグルス","9-2","勝ち","新荒川大橋野球場","https://app.notion.com/p/3ed4483132d380f59cc4ee55a411eae1"],
+["2026-09-22","浮間リーグ","戸二小ジャガース","6-0","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/3ed4483132d380ad8d61d87d72930919"],
+["2026-09-23","志茂大会","稲田クラブ","7-0","勝ち","新荒川大橋野球場","https://app.notion.com/p/3ed4483132d38041a4c2e6a09e260dbd"],
+["2026-09-27","北区秋季大会","豊島堀船","0-4","負け","新荒川大橋野球場","https://app.notion.com/p/3ed4483132d3800bbd70fbdb58e0fde8"],
+["2026-10-03","志茂大会","飛鳥ジュニア","9-0","勝ち","新荒川大橋野球場","https://app.notion.com/p/3f94483132d3809695aace82bdae90aa"],
+["2026-10-04","北区秋季大会","ブルースカイズ","3-1","勝ち","新荒川大橋野球場","https://app.notion.com/p/3ef4483132d3806a9ca5ef9c50109ae4"],
+["2026-10-04","浮間リーグ","高島平セブンスターズ","6-1","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/3f94483132d380a69108ee200c637d17"],
+["2026-10-10","赤羽大会","マッハブレーブス","9-8","勝ち","赤羽自然観察公園","https://app.notion.com/p/3f94483132d380c68a09f1ad8e26f872"],
+["2026-10-10","志茂大会","BBC","10-1","勝ち","新荒川大橋野球場","https://app.notion.com/p/3f94483132d380af8123e5971ba8e98f"],
+["2026-10-11","赤羽大会","豊島堀船","6-7","負け","赤羽自然観察公園","https://app.notion.com/p/3f94483132d3806ba032fdb91c72ae11"],
+["2026-10-12","練習試合","中台クラブ","5-3","勝ち","板橋城北野球場","https://app.notion.com/p/3f94483132d380a4b68bc337e69569b1"],
+["2026-10-18","東京都スポーツ少年団大会","高円寺メイト","2-9","負け","篠崎公園野球場","https://app.notion.com/p/3fe4483132d38058ab83f0c285acbebc"],
+["2026-10-18","東京都城北少年野球大会","梶山レッドスターズ","10-3","勝ち","戸田橋野球場","https://app.notion.com/p/3fe4483132d380d19cbef25be6027926"],
+["2026-11-01","ジュニア大会","飛鳥ジュニア","7-0","勝ち","新荒川大橋野球場","https://app.notion.com/p/40b4483132d38055b5d4d874c7385778"],
+["2026-11-01","練習試合","豊島堀船","5-4","勝ち","新荒川大橋野球場","https://app.notion.com/p/40b4483132d3804a817ce2908a836566"],
+["2026-11-03","志茂大会","マッハブレーブス","4-0","勝ち","新荒川大橋野球場","https://app.notion.com/p/40e4483132d3806c8a67fd69db251bc1"],
+["2026-11-07","練習試合①","元加賀","7-6","勝ち","夢の島野球場","https://app.notion.com/p/4114483132d38030af96d21be12b2fd1"],
+["2026-11-07","練習試合②","元加賀","5-5","引き分け","夢の島野球場","https://app.notion.com/p/4124483132d3804c90e1f83aa6afd38e"],
+["2026-11-08","練習試合①","小松フェニックス","4-5","負け","四ツ木橋野球場","https://app.notion.com/p/4124483132d380b38594e868c0653c21"],
+["2026-11-08","練習試合②","小松フェニックス","2-7","負け","四ツ木橋野球場","https://app.notion.com/p/4124483132d38063a674f93a8d0edbb0"],
+["2026-11-15","北区ジュニア大会","稲田クラブ","9-0","勝ち","北区中央公園","https://app.notion.com/p/4194483132d380939bdfe25a46f8a07b"],
+["2026-11-22","台東区都知事杯","馬込ジャガーズ","2-4","負け","リバーサイドスポーツセンター","https://app.notion.com/p/4214483132d380f68adfce403b75461b"],
+["2026-11-23","浮間大会","マッハブレーブス","10-0","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/4214483132d38086989cd0d92b4bdc70"],
+["2026-11-29","北区ジュニア大会","BBC","9-1","勝ち","新荒川大橋野球場","https://app.notion.com/p/4284483132d38042b96fd1f7421a4160"],
+["2026-12-06","浮間大会","城北メッツ","6-1","勝ち","浮間子どもスポーツ広場","https://app.notion.com/p/42e4483132d380a9a060f09c892e2370"]
 ];
 
-const tbody = document.getElementById("matches");
-const search = document.getElementById("search");
-const filter = document.getElementById("filter");
-
-function render() {
-  const keyword = search.value.trim().toLowerCase();
-  const selected = filter.value;
-
-  const filtered = data.filter(row => {
-    const text = row.slice(0,6).join(" ").toLowerCase();
-    return text.includes(keyword) &&
-      (selected === "all" || row[4] === selected);
-  });
-
-  tbody.innerHTML = "";
-
-  if (!filtered.length) {
-    tbody.innerHTML =
-      '<tr><td colspan="6" class="no-data">該当する試合はありません。</td></tr>';
-  } else {
-    filtered.slice().reverse().forEach(row => {
-      const [date,event,opponent,score,result,place,id] = row;
-      const cls = result === "勝ち" ? "win" :
-                  result === "負け" ? "lose" : "draw";
-      const tr = document.createElement("tr");
-
-      [date,event,opponent].forEach(value => {
-        const td = document.createElement("td");
-        td.textContent = value;
-        tr.appendChild(td);
-      });
-
-      const scoreTd = document.createElement("td");
-      scoreTd.className = "score";
-      scoreTd.textContent = score;
-      tr.appendChild(scoreTd);
-
-      const resultTd = document.createElement("td");
-      const badge = document.createElement("span");
-      badge.className = "result " + cls;
-      badge.textContent = result;
-      resultTd.appendChild(badge);
-      tr.appendChild(resultTd);
-
-      const placeTd = document.createElement("td");
-      placeTd.textContent = place;
-      tr.appendChild(placeTd);
-
-      tr.style.cursor = "pointer";
-      tr.title = "クリックするとNotionの試合詳細を開きます";
-      tr.addEventListener("click", () => {
-        window.open(
-          "https://app.notion.com/p/" + id,
-          "_blank",
-          "noopener"
-        );
-      });
-
-      tbody.appendChild(tr);
-    });
-  }
-
-  document.getElementById("count").textContent =
-    "表示：" + filtered.length + "試合 / 全" + data.length + "試合";
+// HTMLエスケープ
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
 }
 
-// 成績は全試合から自動集計
-const wins = data.filter(r => r[4] === "勝ち").length;
-const losses = data.filter(r => r[4] === "負け").length;
-const draws = data.filter(r => r[4] === "引き分け").length;
-const total = data.length;
+// 日付表示
+function formatDate(date) {
+  const d = new Date(date + "T00:00:00");
+  return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;
+}
 
-document.getElementById("total").textContent = total;
-document.getElementById("wins").textContent = wins;
-document.getElementById("losses").textContent = losses;
-document.getElementById("rate").textContent =
-  (wins / (wins + losses) * 100).toFixed(1) + "%";
+// 試合結果表示
+function render() {
+  const keyword = document.getElementById("keyword").value
+    .trim().toLowerCase();
+  const filter = document.getElementById("resultFilter").value;
 
-search.addEventListener("input",render);
-filter.addEventListener("change",render);
+  const filtered = games.filter(g => {
+    const text = g.slice(0,6).join(" ").toLowerCase();
+    const matchKeyword = text.includes(keyword);
+    const matchResult = filter === "all" || g[4] === filter;
+    return matchKeyword && matchResult;
+  });
+
+  const list = document.getElementById("matchList");
+  list.innerHTML = "";
+
+  filtered.forEach(g => {
+    const [date, tournament, opponent, score, result, venue, url] = g;
+
+    const resultClass =
+      result === "勝ち" ? "win" :
+      result === "負け" ? "lose" : "draw";
+
+    const item = document.createElement("article");
+    item.className = "match";
+
+    item.innerHTML = `
+      <div class="date">${formatDate(date)}</div>
+      <div class="game-info">
+        <div class="opponent">
+          <a href="${escapeHTML(url)}" target="_blank"
+             rel="noopener noreferrer">
+            vs ${escapeHTML(opponent)}
+          </a>
+        </div>
+        <div class="tournament">${escapeHTML(tournament)}</div>
+        <div class="venue">📍 ${escapeHTML(venue)}</div>
+      </div>
+      <div class="score-area">
+        <div class="score">${escapeHTML(score)}</div>
+        <span class="badge ${resultClass}">
+          ${escapeHTML(result)}
+        </span>
+      </div>
+    `;
+
+    list.appendChild(item);
+  });
+
+  document.getElementById("resultCount").textContent =
+    `${filtered.length}試合を表示中（全${games.length}試合）`;
+
+  document.getElementById("noResult").style.display =
+    filtered.length ? "none" : "block";
+}
+
+// 初期表示
+document.getElementById("keyword").addEventListener("input", render);
+document.getElementById("resultFilter").addEventListener("change", render);
+
 render();
+
 </script>
 
 </body>
