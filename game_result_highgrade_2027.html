@@ -4,437 +4,380 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="東京都北区の少年野球チーム、谷端ジュニアの高学年試合結果一覧。2027年の公式戦・練習試合の記録です。">
-<title>谷端ジュニア｜試合結果</title>
+<meta name="description" content="東京都北区の少年野球チーム、谷端ジュニアの2027年高学年試合結果。試合日程、対戦相手、スコア、勝敗を掲載しています。">
+<title>谷端ジュニア｜2027年試合結果</title>
 
 <style>
 :root {
-  --navy: #12345a;
+  --navy: #142b49;
   --blue: #1769aa;
-  --light: #f3f6fa;
-  --green: #16834b;
-  --red: #d74747;
-  --gray: #64748b;
+  --gold: #f5bd42;
+  --bg: #f3f6fa;
+  --text: #253448;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont,
-    "Helvetica Neue", "Yu Gothic", Meiryo, sans-serif;
-  background: var(--light);
-  color: #263445;
-  line-height: 1.6;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN",
+               "Yu Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
 }
 
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 18px;
-}
+a { text-decoration: none; }
 
-/* ホームリンク */
 .home-link {
   display: inline-block;
-  background: white;
-  color: var(--navy);
-  text-decoration: none;
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-weight: bold;
-  border: 1px solid #dce3ec;
-  margin-bottom: 18px;
+  margin: 18px 5%;
+  color: var(--blue);
+  font-weight: 700;
 }
 
-.home-link:hover {
-  background: #eaf2fb;
-}
+.home-link:hover { text-decoration: underline; }
 
-/* ヘッダー */
-header {
-  background: linear-gradient(135deg, #12345a, #2477b9);
+.hero {
+  background: linear-gradient(135deg, #142b49, #1769aa);
   color: white;
-  padding: 38px 20px;
   text-align: center;
-  border-radius: 14px;
-  margin-bottom: 22px;
+  padding: 55px 20px 60px;
+  border-bottom: 5px solid var(--gold);
 }
 
-header h1 {
-  font-size: 30px;
-  margin: 0 0 8px;
+.hero .symbol {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  font-size: clamp(26px, 5vw, 42px);
+  margin: 0;
   letter-spacing: 2px;
 }
 
-header p {
-  margin: 0;
-  opacity: .9;
+.hero p {
+  margin: 12px 0 0;
+  color: #dce9f7;
 }
 
-/* 成績 */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+.container {
+  max-width: 1050px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.section-title {
+  font-size: 23px;
+  color: var(--navy);
+  border-left: 5px solid var(--gold);
+  padding-left: 13px;
   margin-bottom: 22px;
 }
 
-.stat {
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.summary-card {
   background: white;
-  padding: 18px 10px;
+  border-radius: 12px;
+  padding: 20px 10px;
   text-align: center;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px #00000008;
+  box-shadow: 0 3px 12px rgba(0,0,0,.05);
 }
 
-.stat strong {
-  display: block;
-  font-size: 29px;
+.summary-card .label {
+  font-size: 13px;
+  color: #738094;
+}
+
+.summary-card .number {
+  font-size: 30px;
   font-weight: 800;
+  color: var(--navy);
 }
 
-.stat span {
-  font-size: 13px;
-  color: #718096;
-}
-
-.win-number { color: var(--green); }
-.lose-number { color: var(--red); }
-.draw-number { color: var(--gray); }
-
-/* 検索 */
 .search-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.search-area input,
+.search-area select {
+  padding: 12px;
+  border: 1px solid #d4dce6;
+  border-radius: 8px;
+  background: white;
+  font-size: 15px;
+}
+
+.search-area input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.search-area select { min-width: 125px; }
+
+.table-wrap {
   background: white;
   border-radius: 12px;
-  padding: 18px;
-  margin-bottom: 20px;
+  overflow-x: auto;
+  box-shadow: 0 3px 14px rgba(0,0,0,.05);
 }
 
-.search-area h2 {
-  margin: 0 0 12px;
-  font-size: 18px;
-}
-
-.controls {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 10px;
-}
-
-input, select {
+table {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #d5deea;
-  border-radius: 8px;
-  font-size: 15px;
-  background: white;
+  border-collapse: collapse;
+  min-width: 650px;
 }
 
-/* 試合一覧 */
-.section-title {
-  font-size: 21px;
-  color: var(--navy);
-  border-left: 5px solid var(--blue);
-  padding-left: 12px;
-  margin: 28px 0 14px;
+th {
+  background: var(--navy);
+  color: white;
+  padding: 15px 12px;
+  font-size: 14px;
+  white-space: nowrap;
 }
 
-.result-count {
-  color: #718096;
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.match-list {
-  display: grid;
-  gap: 10px;
-}
-
-.match {
-  display: grid;
-  grid-template-columns: 105px 1fr 100px;
-  align-items: center;
-  gap: 12px;
-  background: white;
-  padding: 16px;
-  border-radius: 10px;
-  border: 1px solid #e5eaf0;
-  transition: transform .15s;
-}
-
-.match:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px #0000000c;
-}
-
-.date {
-  font-weight: bold;
-  color: #64748b;
+td {
+  padding: 16px 12px;
+  text-align: center;
+  border-bottom: 1px solid #edf0f4;
   font-size: 14px;
 }
 
-.game-info {
-  min-width: 0;
-}
-
-.opponent {
-  font-size: 17px;
-  font-weight: bold;
-  color: var(--navy);
-}
-
-.tournament {
-  font-size: 13px;
-  color: #718096;
-  margin-top: 3px;
-}
-
-.venue {
-  font-size: 12px;
-  color: #8491a2;
-  margin-top: 3px;
-}
-
-.score-area {
-  text-align: center;
-}
+tbody tr:hover { background: #f5f9ff; }
 
 .score {
-  font-size: 23px;
+  font-size: 20px;
   font-weight: 800;
+  color: var(--navy);
   white-space: nowrap;
-  color: #263445;
 }
 
-.badge {
+.result {
   display: inline-block;
-  font-size: 12px;
-  font-weight: bold;
-  padding: 3px 12px;
+  padding: 4px 13px;
   border-radius: 20px;
-  margin-top: 4px;
+  font-weight: 700;
+  font-size: 13px;
 }
 
 .win {
-  background: #e4f5eb;
-  color: #16834b;
+  color: #187747;
+  background: #e0f5e9;
 }
 
 .lose {
-  background: #fdeaea;
-  color: #d74747;
+  color: #b52e37;
+  background: #ffebed;
 }
 
 .draw {
-  background: #edf0f4;
-  color: #64748b;
-}
-
-.match a {
-  text-decoration: none;
-  color: inherit;
+  color: #996500;
+  background: #fff3d2;
 }
 
 .no-result {
-  background: white;
-  text-align: center;
-  padding: 35px;
-  border-radius: 10px;
-  color: #718096;
   display: none;
+  padding: 30px;
+  text-align: center;
+  color: #7b8796;
+}
+
+.note {
+  margin-top: 25px;
+  padding: 18px;
+  background: #e8f1fb;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #425875;
 }
 
 footer {
+  margin-top: 60px;
+  background: var(--navy);
+  color: #dce9f7;
   text-align: center;
-  color: #8793a2;
-  font-size: 12px;
-  padding: 30px 10px;
+  padding: 28px 15px;
+  font-size: 13px;
 }
 
-@media(max-width:650px) {
-  .container { padding: 12px; }
-
-  header { padding: 30px 12px; }
-
-  header h1 { font-size: 24px; }
-
-  .stats { grid-template-columns: repeat(2, 1fr); }
-
-  .controls { grid-template-columns: 1fr; }
-
-  .match {
-    grid-template-columns: 1fr auto;
-    gap: 5px 10px;
-    padding: 13px;
-  }
-
-  .date {
-    grid-column: 1 / -1;
-    font-size: 12px;
-  }
-
-  .opponent { font-size: 15px; }
-
-  .score { font-size: 21px; }
-
-  .score-area {
-    grid-column: 2;
-    grid-row: 2 / 4;
-  }
+footer strong {
+  color: white;
+  font-size: 17px;
 }
 
+@media(max-width: 600px) {
+  .hero { padding: 40px 15px; }
+  .summary { gap: 8px; }
+  .summary-card { padding: 15px 5px; }
+  .summary-card .number { font-size: 25px; }
+  .section-title { font-size: 20px; }
+}
 </style>
 </head>
 
 <body>
 
-<div class="container">
-
 <!-- ホームへ戻る -->
 <a class="home-link"
    href="https://yoji-t.github.io/yabata-jr/">
-   ← ホームへ戻る
+  ← ホームへ戻る
 </a>
 
-<header>
-  <h1>⚾ 谷端ジュニア</h1>
-  <p>2027年 高学年（4〜6年生）試合結果</p>
+<!-- ヘッダー -->
+<header class="hero">
+  <div class="symbol">⚾</div>
+  <h1>谷端ジュニア</h1>
+  <p>2027 SEASON｜高学年 試合結果</p>
+  <p>東京都北区の少年野球チーム</p>
 </header>
 
-<!-- 成績集計 -->
-<section class="stats">
-  <div class="stat">
-    <strong id="total">0</strong>
-    <span>登録試合数</span>
-  </div>
-  <div class="stat">
-    <strong class="win-number" id="wins">0</strong>
-    <span>勝利</span>
-  </div>
-  <div class="stat">
-    <strong class="lose-number" id="losses">0</strong>
-    <span>敗戦</span>
-  </div>
-  <div class="stat">
-    <strong class="draw-number" id="draws">0</strong>
-    <span>引き分け</span>
-  </div>
-</section>
+<main class="container">
 
-<!-- 検索・絞り込み -->
-<section class="search-area">
-  <h2>🔎 試合結果を検索</h2>
-  <div class="controls">
-    <input type="search" id="keyword"
-      placeholder="対戦相手・大会名・球場で検索">
+  <!-- 成績サマリー -->
+  <h2 class="section-title">2027年 試合成績</h2>
 
-    <select id="resultFilter">
-      <option value="all">すべての試合</option>
+  <section class="summary">
+    <div class="summary-card">
+      <div class="label">試合数</div>
+      <div class="number" id="total">1</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="label">勝利</div>
+      <div class="number" id="wins">0</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="label">勝率</div>
+      <div class="number" id="rate">0%</div>
+    </div>
+  </section>
+
+  <!-- 試合一覧 -->
+  <h2 class="section-title">試合結果一覧</h2>
+
+  <div class="search-area">
+    <input
+      type="text"
+      id="search"
+      placeholder="対戦相手・試合名で検索..."
+      aria-label="試合検索">
+
+    <select id="resultFilter" aria-label="勝敗で絞り込み">
+      <option value="">すべての結果</option>
       <option value="勝ち">勝ち</option>
       <option value="負け">負け</option>
       <option value="引き分け">引き分け</option>
     </select>
   </div>
-</section>
 
-<h2 class="section-title">試合結果一覧</h2>
-<div class="result-count" id="resultCount"></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>試合日</th>
+          <th>対戦相手</th>
+          <th>スコア</th>
+          <th>結果</th>
+          <th>試合場所</th>
+        </tr>
+      </thead>
 
-<div class="match-list" id="matchList"></div>
+      <tbody id="gameList">
+        <tr data-result="負け">
+          <td>2026/12/13</td>
+          <td>ジュニアポニーズ</td>
+          <td class="score">4 - 25</td>
+          <td><span class="result lose">● 負け</span></td>
+          <td>戸田橋野球場</td>
+        </tr>
+      </tbody>
+    </table>
 
-<div class="no-result" id="noResult">
-  該当する試合はありません。
-</div>
+    <div class="no-result" id="noResult">
+      該当する試合はありません。
+    </div>
+  </div>
+
+  <div class="note">
+    ※ 掲載している試合結果は、Notionの試合結果データベースに
+    登録されている情報をもとにしています。<br>
+    ※ 2027年シーズンの試合結果は、登録に応じて追加してください。
+  </div>
+
+</main>
 
 <footer>
-  <p>東京都北区 少年野球チーム 谷端ジュニア</p>
-  <p>試合結果はNotionの登録データをもとに掲載しています。</p>
+  <strong>⚾ 谷端ジュニア</strong>
+  <p>東京都北区 少年野球チーム</p>
+  <p>© 谷端ジュニア</p>
 </footer>
 
-</div>
-
 <script>
+const rows = [...document.querySelectorAll("#gameList tr")];
 
-// [日付, 大会・試合名, 対戦相手, スコア, 勝敗, 球場, Notion URL]
-const games = [];
+function updateSummary() {
+  const total = rows.length;
+  const wins = rows.filter(
+    row => row.dataset.result === "勝ち"
+  ).length;
+  const losses = rows.filter(
+    row => row.dataset.result === "負け"
+  ).length;
+  const draws = rows.filter(
+    row => row.dataset.result === "引き分け"
+  ).length;
 
-// HTMLエスケープ
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  })[c]);
+  const games = wins + losses + draws;
+  const rate = games ? Math.round(wins / games * 100) : 0;
+
+  document.getElementById("total").textContent = total;
+  document.getElementById("wins").textContent = wins;
+  document.getElementById("rate").textContent = rate + "%";
 }
 
-// 日付表示
-function formatDate(date) {
-  const d = new Date(date + "T00:00:00");
-  return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;
-}
+function filterGames() {
+  const keyword =
+    document.getElementById("search").value.toLowerCase();
 
-// 試合結果表示
-function render() {
-  const keyword = document.getElementById("keyword").value
-    .trim().toLowerCase();
-  const filter = document.getElementById("resultFilter").value;
+  const result =
+    document.getElementById("resultFilter").value;
 
-  const filtered = games.filter(g => {
-    const text = g.slice(0,6).join(" ").toLowerCase();
-    const matchKeyword = text.includes(keyword);
-    const matchResult = filter === "all" || g[4] === filter;
-    return matchKeyword && matchResult;
+  let visible = 0;
+
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    const matchesKeyword = text.includes(keyword);
+    const matchesResult =
+      !result || row.dataset.result === result;
+
+    const show = matchesKeyword && matchesResult;
+    row.style.display = show ? "" : "none";
+
+    if (show) visible++;
   });
-
-  const list = document.getElementById("matchList");
-  list.innerHTML = "";
-
-  filtered.forEach(g => {
-    const [date, tournament, opponent, score, result, venue, url] = g;
-
-    const resultClass =
-      result === "勝ち" ? "win" :
-      result === "負け" ? "lose" : "draw";
-
-    const item = document.createElement("article");
-    item.className = "match";
-
-    item.innerHTML = `
-      <div class="date">${formatDate(date)}</div>
-      <div class="game-info">
-        <div class="opponent">
-          <a href="${escapeHTML(url)}" target="_blank"
-             rel="noopener noreferrer">
-            vs ${escapeHTML(opponent)}
-          </a>
-        </div>
-        <div class="tournament">${escapeHTML(tournament)}</div>
-        <div class="venue">📍 ${escapeHTML(venue)}</div>
-      </div>
-      <div class="score-area">
-        <div class="score">${escapeHTML(score)}</div>
-        <span class="badge ${resultClass}">
-          ${escapeHTML(result)}
-        </span>
-      </div>
-    `;
-
-    list.appendChild(item);
-  });
-
-  document.getElementById("resultCount").textContent =
-    `${filtered.length}試合を表示中（全${games.length}試合）`;
 
   document.getElementById("noResult").style.display =
-    filtered.length ? "none" : "block";
+    visible ? "none" : "block";
 }
 
-// 初期表示
-document.getElementById("keyword").addEventListener("input", render);
-document.getElementById("resultFilter").addEventListener("change", render);
+document.getElementById("search")
+  .addEventListener("input", filterGames);
 
-render();
+document.getElementById("resultFilter")
+  .addEventListener("change", filterGames);
 
+updateSummary();
 </script>
 
 </body>
