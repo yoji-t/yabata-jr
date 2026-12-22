@@ -115,12 +115,18 @@ function firstMatch(html, regex) {
 function extractMeta(html, fallbackLabel) {
   const name =
     firstMatch(html, /<div class="player-info">[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/i) ||
+    firstMatch(html, /<section class="profile">[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/i) ||
     firstMatch(html, /<h2[^>]*>([\s\S]*?)<\/h2>/i) ||
     fallbackLabel;
-  const reading = firstMatch(html, /<div class="reading">([\s\S]*?)<\/div>/i);
-  const position = firstMatch(html, /<span class="position">([\s\S]*?)<\/span>/i);
+  const reading =
+    firstMatch(html, /<div class="reading">([\s\S]*?)<\/div>/i) ||
+    firstMatch(html, /<div class="roman">([\s\S]*?)<\/div>/i);
+  const position =
+    firstMatch(html, /<span class="position">([\s\S]*?)<\/span>/i) ||
+    firstMatch(html, /<div class="role">([\s\S]*?)<\/div>/i);
   const initials =
     firstMatch(html, /<div class="player-photo">([\s\S]*?)<\/div>/i) ||
+    firstMatch(html, /<div class="photo">([\s\S]*?)<\/div>/i) ||
     name.slice(0, 2);
   const season =
     firstMatch(html, /<b>シーズン：<\/b>([\s\S]*?)<\/p>/i) ||
