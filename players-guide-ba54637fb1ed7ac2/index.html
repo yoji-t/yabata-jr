@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="谷端ジュニアのチーム関係者向け専用ページです。">
+  <title>谷端ジュニア｜チーム専用ページ</title>
+  <style>
+    :root {
+      --navy: #102b4e;
+      --blue: #1769aa;
+      --gold: #d7a83e;
+      --light: #f1f5f9;
+      --text: #253247;
+      --muted: #65758b;
+      --bg: #e9eef4;
+      --white: #ffffff;
+      --danger: #b42318;
+      --shadow: 0 8px 24px rgba(16, 43, 78, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .hidden { display: none !important; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(120deg, #102b4e, #1769aa);
+      color: white;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand .team {
+      font-size: 11px;
+      letter-spacing: 2px;
+      opacity: 0.85;
+    }
+
+    .brand h1 {
+      margin: 2px 0 0;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.16);
+      color: white;
+      font-weight: 700;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold:hover { filter: brightness(1.05); }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 14px 40px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 22px 18px;
+    }
+
+    .lock-card {
+      max-width: 440px;
+      margin: 36px auto 0;
+    }
+
+    .lock-card h2 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 22px;
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pass-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="password"],
+    input[type="text"],
+    input[type="search"] {
+      width: 100%;
+      border: 1px solid #cfd8e3;
+      border-radius: 10px;
+      padding: 12px 12px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus {
+      outline: 2px solid #9ec3e6;
+      border-color: var(--blue);
+    }
+
+    .toggle {
+      flex-shrink: 0;
+      border: 1px solid #cfd8e3;
+      background: var(--light);
+      border-radius: 10px;
+      padding: 0 12px;
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .submit {
+      width: 100%;
+      margin-top: 14px;
+      border: 0;
+      border-radius: 10px;
+      padding: 13px 16px;
+      background: var(--navy);
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .error {
+      margin: 12px 0 0;
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .toolbar h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 22px;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .search {
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .player-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      border: 1px solid #d9e3ee;
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .player-btn:hover,
+    .player-btn:focus {
+      border-color: var(--blue);
+      outline: none;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #dce8f3, #a9c2db);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .player-btn strong {
+      display: block;
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    .player-btn span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .empty {
+      padding: 24px 8px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .viewer-bar {
+      position: sticky;
+      top: 57px;
+      z-index: 15;
+      background: rgba(233, 238, 244, 0.96);
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .viewer-bar .btn {
+      background: var(--navy);
+    }
+
+    .viewer-title {
+      font-weight: 800;
+      color: var(--navy);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    iframe.guide-frame {
+      display: block;
+      width: 100%;
+      border: 0;
+      background: #e9eef4;
+      min-height: 70vh;
+    }
+
+    noscript .card { margin: 24px auto; max-width: 440px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="team">YABATA JUNIOR BASEBALL CLUB</div>
+      <h1>チーム専用ページ</h1>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn hidden" id="lockBtn">ロック</button>
+    </div>
+  </header>
+
+  <noscript>
+    <div class="card">このページの閲覧には JavaScript が必要です。</div>
+  </noscript>
+
+  <main>
+    <section id="lockView" class="wrap">
+      <form id="unlockForm" class="card lock-card" autocomplete="off">
+        <h2>合言葉を入力</h2>
+        <p class="lead">チーム関係者向けのページです。合言葉を入力すると選手名鑑を閲覧できます。</p>
+        <label for="passphrase">合言葉</label>
+        <div class="pass-row">
+          <input id="passphrase" name="passphrase" type="password" inputmode="text" autocomplete="current-password" required>
+          <button type="button" class="toggle" id="togglePass" aria-pressed="false">表示</button>
+        </div>
+        <button class="submit" id="unlockBtn" type="submit">閲覧する</button>
+        <p class="error hidden" id="unlockError" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="listView" class="wrap hidden">
+      <div class="toolbar">
+        <h2>選手名鑑</h2>
+        <div class="count" id="playerCount"></div>
+      </div>
+      <div class="search">
+        <input id="searchBox" type="search" placeholder="名前・ポジションで探す" enterkeyhint="search">
+      </div>
+      <div class="grid" id="playerGrid"></div>
+      <p class="empty hidden" id="emptyState">該当する選手がいません。</p>
+    </section>
+
+    <section id="detailView" class="hidden">
+      <div class="viewer-bar">
+        <button type="button" class="btn" id="backBtn">一覧へ戻る</button>
+        <div class="viewer-title" id="detailTitle"></div>
+      </div>
+      <iframe class="guide-frame" id="guideFrame" title="選手名鑑" sandbox="allow-same-origin"></iframe>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "yj-team-guide-session";
+    const CATALOG_URL = "./catalog.enc.json";
+
+    const lockView = document.getElementById("lockView");
+    const listView = document.getElementById("listView");
+    const detailView = document.getElementById("detailView");
+    const unlockForm = document.getElementById("unlockForm");
+    const passphraseInput = document.getElementById("passphrase");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const unlockError = document.getElementById("unlockError");
+    const togglePass = document.getElementById("togglePass");
+    const lockBtn = document.getElementById("lockBtn");
+    const playerGrid = document.getElementById("playerGrid");
+    const playerCount = document.getElementById("playerCount");
+    const searchBox = document.getElementById("searchBox");
+    const emptyState = document.getElementById("emptyState");
+    const backBtn = document.getElementById("backBtn");
+    const detailTitle = document.getElementById("detailTitle");
+    const guideFrame = document.getElementById("guideFrame");
+
+    let sessionPassphrase = "";
+    let catalogSalt = null;
+    let catalogIter = 600000;
+    let cryptoKey = null;
+    let players = [];
+    let currentPlayer = null;
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function show(view) {
+      lockView.classList.toggle("hidden", view !== "lock");
+      listView.classList.toggle("hidden", view !== "list");
+      detailView.classList.toggle("hidden", view !== "detail");
+      lockBtn.classList.toggle("hidden", view === "lock");
+    }
+
+    function setError(message) {
+      unlockError.textContent = message;
+      unlockError.classList.toggle("hidden", !message);
+    }
+
+    async function deriveKey(passphrase, saltBytes, iterations) {
+      const material = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(passphrase),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: saltBytes,
+          iterations,
+          hash: "SHA-256",
+        },
+        material,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+    }
+
+    async function decryptJson(key, payload) {
+      const plain = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(payload.iv) },
+        key,
+        b64ToBytes(payload.data)
+      );
+      return new TextDecoder().decode(plain);
+    }
+
+    async function fetchJson(url) {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error("load-failed");
+      return res.json();
+    }
+
+    function renderList(filterText) {
+      const q = (filterText || "").trim().toLowerCase();
+      const filtered = players.filter((player) => {
+        if (!q) return true;
+        return [player.name, player.reading, player.position, player.initials]
+          .filter(Boolean)
+          .some((value) => String(value).toLowerCase().includes(q));
+      });
+
+      playerGrid.innerHTML = "";
+      filtered.forEach((player) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "player-btn";
+        btn.innerHTML =
+          '<div class="avatar"></div><div><strong></strong><span class="reading"></span><span class="position"></span></div>';
+        btn.querySelector(".avatar").textContent = player.initials || "";
+        btn.querySelector("strong").textContent = player.name || "";
+        btn.querySelector(".reading").textContent = player.reading || "";
+        btn.querySelector(".position").textContent = player.position || player.season || "";
+        btn.addEventListener("click", () => openPlayer(player));
+        playerGrid.appendChild(btn);
+      });
+
+      playerCount.textContent = players.length + "人";
+      emptyState.classList.toggle("hidden", filtered.length !== 0);
+    }
+
+    function resizeFrame() {
+      try {
+        const doc = guideFrame.contentDocument;
+        if (!doc) return;
+        const height = Math.max(
+          doc.documentElement ? doc.documentElement.scrollHeight : 0,
+          doc.body ? doc.body.scrollHeight : 0,
+          480
+        );
+        guideFrame.style.height = height + "px";
+      } catch {
+        guideFrame.style.height = "80vh";
+      }
+    }
+
+    async function openPlayer(player) {
+      currentPlayer = player;
+      detailTitle.textContent = player.name || "";
+      show("detail");
+      window.scrollTo(0, 0);
+      guideFrame.removeAttribute("srcdoc");
+      guideFrame.style.height = "70vh";
+      const payload = await fetchJson("./" + player.file);
+      const html = await decryptJson(cryptoKey, payload);
+      guideFrame.onload = () => {
+        resizeFrame();
+        setTimeout(resizeFrame, 50);
+        setTimeout(resizeFrame, 250);
+      };
+      guideFrame.srcdoc = html;
+    }
+
+    async function unlockWith(passphrase, persist) {
+      setError("");
+      unlockBtn.disabled = true;
+      unlockBtn.textContent = "確認中...";
+      try {
+        const catalog = await fetchJson(CATALOG_URL);
+        catalogSalt = b64ToBytes(catalog.salt);
+        catalogIter = catalog.iter || 600000;
+        cryptoKey = await deriveKey(passphrase, catalogSalt, catalogIter);
+        const decoded = await decryptJson(cryptoKey, catalog);
+        const parsed = JSON.parse(decoded);
+        players = Array.isArray(parsed.players) ? parsed.players : [];
+        sessionPassphrase = passphrase;
+        if (persist) sessionStorage.setItem(STORAGE_KEY, passphrase);
+        searchBox.value = "";
+        renderList("");
+        show("list");
+        passphraseInput.value = "";
+      } catch {
+        sessionStorage.removeItem(STORAGE_KEY);
+        sessionPassphrase = "";
+        cryptoKey = null;
+        players = [];
+        show("lock");
+        setError("合言葉が違うか、データを開けませんでした。もう一度入力してください。");
+        passphraseInput.focus();
+      } finally {
+        unlockBtn.disabled = false;
+        unlockBtn.textContent = "閲覧する";
+      }
+    }
+
+    function lock() {
+      sessionStorage.removeItem(STORAGE_KEY);
+      sessionPassphrase = "";
+      cryptoKey = null;
+      players = [];
+      currentPlayer = null;
+      guideFrame.removeAttribute("srcdoc");
+      setError("");
+      show("lock");
+      passphraseInput.focus();
+    }
+
+    unlockForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const value = passphraseInput.value;
+      if (!value) {
+        setError("合言葉を入力してください。");
+        return;
+      }
+      unlockWith(value, true);
+    });
+
+    togglePass.addEventListener("click", () => {
+      const showing = passphraseInput.type === "text";
+      passphraseInput.type = showing ? "password" : "text";
+      togglePass.textContent = showing ? "表示" : "隠す";
+      togglePass.setAttribute("aria-pressed", showing ? "false" : "true");
+    });
+
+    searchBox.addEventListener("input", () => renderList(searchBox.value));
+    backBtn.addEventListener("click", () => {
+      currentPlayer = null;
+      show("list");
+      window.scrollTo(0, 0);
+    });
+    lockBtn.addEventListener("click", lock);
+    window.addEventListener("resize", () => {
+      if (!detailView.classList.contains("hidden")) resizeFrame();
+    });
+
+    const saved = sessionStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      unlockWith(saved, false);
+    } else {
+      show("lock");
+      passphraseInput.focus();
+    }
+  </script>
+</body>
+</html>
