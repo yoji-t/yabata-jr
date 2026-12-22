@@ -107,30 +107,93 @@ function decodeEntities(text) {
     .trim();
 }
 
+function stripTags(html) {
+  return decodeEntities(String(html || "").replace(/<[^>]+>/g, ""));
+}
+
 function firstMatch(html, regex) {
   const match = html.match(regex);
-  return match ? decodeEntities(match[1].replace(/<[^>]+>/g, "")) : "";
+  return match ? stripTags(match[1]) : "";
+}
+
+function classContent(html, className) {
+  const regex = new RegExp(
+    `<(div|span|h1|h2|h3|p)([^>]*\\bclass=["'][^"']*\\b${className}\\b[^"']*["'][^>]*)>([\\s\\S]*?)<\\/\\1>`,
+    "i"
+  );
+  const match = html.match(regex);
+  return match ? stripTags(match[3]) : "";
+}
+
+function isGenericLabel(text) {
+  const value = String(text || "").trim();
+  if (!value) return true;
+  return /PLAYER'?S\s*GUIDE|PLAYER\s*HIGHLIGHTS|PLAYER\s*PROFILE|PLAYER\s*SCOUTING|SCOUTING\s*REPORT|BATTING|PITCHING|HIGHLIGHTS|SEASON/i.test(
+    value
+  );
+}
+
+function usableName(text) {
+  const value = String(text || "").trim();
+  if (!value || isGenericLabel(value)) return "";
+  return value;
+}
+
+function latinReading(text) {
+  const value = String(text || "").trim();
+  return /^[A-Za-z][A-Za-z .'-]*$/.test(value) ? value : "";
+}
+
+function headingName(fragment) {
+  const withoutReading = String(fragment || "").replace(/<span[\s\S]*?<\/span>/gi, "");
+  return usableName(stripTags(withoutReading));
+}
+
+function captured(html, regex) {
+  const match = html.match(regex);
+  return match ? match[1] : "";
 }
 
 function extractMeta(html, fallbackLabel) {
   const name =
-    firstMatch(html, /<div class="player-info">[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/i) ||
-    firstMatch(html, /<section class="profile">[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/i) ||
-    firstMatch(html, /<h2[^>]*>([\s\S]*?)<\/h2>/i) ||
+    usableName(firstMatch(html, /<div class="player-info">[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/i)) ||
+    usableName(classContent(html, "player-name")) ||
+    headingName(captured(html, /<(?:section|div|header)[^>]*class="[^"]*\bprofile\b[^"]*"[^>]*>[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/i)) ||
+    headingName(captured(html, /<(?:section|div|header)[^>]*class="[^"]*\bprofile\b[^"]*"[^>]*>[\s\S]*?<h1[^>]*>([\s\S]*?)<\/h1>/i)) ||
+    headingName(captured(html, /<header[^>]*class="[^"]*\bhero\b[^"]*"[^>]*>[\s\S]*?<h1[^>]*>([\s\S]*?)<\/h1>/i)) ||
+    headingName(captured(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i)) ||
     fallbackLabel;
+
+  const h1SpanReading = latinReading(
+    firstMatch(html, /<h1[^>]*>[\s\S]*?<span[^>]*>([\s\S]*?)<\/span>/i)
+  );
+
   const reading =
-    firstMatch(html, /<div class="reading">([\s\S]*?)<\/div>/i) ||
-    firstMatch(html, /<div class="roman">([\s\S]*?)<\/div>/i);
+    latinReading(classContent(html, "reading")) ||
+    latinReading(classContent(html, "roman")) ||
+    latinReading(classContent(html, "player-en")) ||
+    latinReading(classContent(html, "english")) ||
+    h1SpanReading ||
+    "";
+
   const position =
-    firstMatch(html, /<span class="position">([\s\S]*?)<\/span>/i) ||
-    firstMatch(html, /<div class="role">([\s\S]*?)<\/div>/i);
+    classContent(html, "position") ||
+    classContent(html, "player-role") ||
+    classContent(html, "role");
+
   const initials =
-    firstMatch(html, /<div class="player-photo">([\s\S]*?)<\/div>/i) ||
-    firstMatch(html, /<div class="photo">([\s\S]*?)<\/div>/i) ||
+    classContent(html, "player-photo") ||
+    classContent(html, "photo") ||
+    classContent(html, "avatar") ||
     name.slice(0, 2);
-  const season =
+
+  const seasonSource =
     firstMatch(html, /<b>シーズン：<\/b>([\s\S]*?)<\/p>/i) ||
-    firstMatch(html, /(\d{4})\s*SEASON/i);
+    classContent(html, "season") ||
+    html;
+  const seasonYear = firstMatch(seasonSource, /(\d{4})\s*年?/) || firstMatch(html, /(\d{4})\s*SEASON/i);
+  const season = firstMatch(html, /<b>シーズン：<\/b>([\s\S]*?)<\/p>/i) || seasonYear;
+
   return { name, reading, position, initials, season };
 }
 
@@ -190,6 +253,9 @@ async function main() {
     }
     const html = fs.readFileSync(path.join(PRIVATE_DIR, fileName), "utf8");
     const meta = extractMeta(html, `player-${players.length + 1}`);
+    if (!meta.name || /^player-\d+$/.test(meta.name) || isGenericLabel(meta.name)) {
+      throw new Error(`Could not extract a player name from ${fileName}`);
+    }
     players.push({
       id: idMap[fileName],
       source: fileName,
