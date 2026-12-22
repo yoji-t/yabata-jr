@@ -1,0 +1,6 @@
+# Plaintext player guide sources must never be committed.
+private-players/
+
+# Local tooling leftovers
+node_modules/
+.DS_Store
