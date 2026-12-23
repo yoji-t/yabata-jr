@@ -269,6 +269,72 @@
       color: var(--muted);
     }
 
+    .team-pages {
+      margin-bottom: 28px;
+    }
+
+    .team-pages h2,
+    .players-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 22px;
+    }
+
+    .team-page-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      margin-top: 12px;
+      text-align: left;
+      border: 1px solid #d7c28a;
+      background: linear-gradient(135deg, #102b4e, #1c416e);
+      color: white;
+      border-radius: 14px;
+      padding: 18px 16px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .team-page-card:hover,
+    .team-page-card:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .team-page-card strong {
+      display: block;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .team-page-card span {
+      display: block;
+      margin-top: 4px;
+      color: #d7e3f2;
+      font-size: 13px;
+    }
+
+    .team-page-card .open-label {
+      flex-shrink: 0;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .players-heading {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
     .viewer-bar {
       position: sticky;
       top: 57px;
@@ -324,7 +390,7 @@
     <section id="lockView" class="wrap">
       <form id="unlockForm" class="card lock-card" autocomplete="off">
         <h2>合言葉を入力</h2>
-        <p class="lead">チーム関係者向けのページです。合言葉を入力すると選手名鑑を閲覧できます。</p>
+        <p class="lead">チーム関係者向けのページです。合言葉を入力すると選手名鑑とチーム成績を閲覧できます。</p>
         <label for="passphrase">合言葉</label>
         <div class="pass-row">
           <input id="passphrase" name="passphrase" type="password" inputmode="text" autocomplete="current-password" required>
@@ -336,7 +402,12 @@
     </section>
 
     <section id="listView" class="wrap hidden">
-      <div class="toolbar">
+      <div class="team-pages" id="teamPagesSection">
+        <h2>2026 チーム成績・個人ランキング</h2>
+        <p class="lead">チーム通算成績と個人別ランキングは、選手名鑑とは別のページで開けます。</p>
+        <div id="teamPages"></div>
+      </div>
+      <div class="players-heading">
         <h2>選手名鑑</h2>
         <div class="count" id="playerCount"></div>
       </div>
@@ -352,7 +423,7 @@
         <button type="button" class="btn" id="backBtn">一覧へ戻る</button>
         <div class="viewer-title" id="detailTitle"></div>
       </div>
-      <iframe class="guide-frame" id="guideFrame" title="選手名鑑" sandbox="allow-same-origin"></iframe>
+      <iframe class="guide-frame" id="guideFrame" title="チーム専用コンテンツ" sandbox="allow-same-origin"></iframe>
     </section>
   </main>
 
@@ -373,6 +444,8 @@
     const playerCount = document.getElementById("playerCount");
     const searchBox = document.getElementById("searchBox");
     const emptyState = document.getElementById("emptyState");
+    const teamPagesSection = document.getElementById("teamPagesSection");
+    const teamPagesRoot = document.getElementById("teamPages");
     const backBtn = document.getElementById("backBtn");
     const detailTitle = document.getElementById("detailTitle");
     const guideFrame = document.getElementById("guideFrame");
@@ -382,6 +455,7 @@
     let catalogIter = 600000;
     let cryptoKey = null;
     let players = [];
+    let pages = [];
     let currentPlayer = null;
 
     function b64ToBytes(b64) {
@@ -468,6 +542,30 @@
       emptyState.classList.toggle("hidden", filtered.length !== 0);
     }
 
+    function pageLabel(page) {
+      if (page && page.kind === "team-stats") {
+        return "2026 チーム成績・個人ランキング";
+      }
+      return (page && (page.heading || page.title)) || "チーム成績";
+    }
+
+    function renderTeamPages() {
+      teamPagesRoot.innerHTML = "";
+      const visible = pages.filter((page) => page && page.file);
+      teamPagesSection.classList.toggle("hidden", visible.length === 0);
+      visible.forEach((page) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "team-page-card";
+        btn.innerHTML =
+          '<div><strong></strong><span></span></div><div class="open-label">開く</div>';
+        btn.querySelector("strong").textContent = pageLabel(page);
+        btn.querySelector("span").textContent = "チーム通算成績と個人別ランキング";
+        btn.addEventListener("click", () => openDocument(page, pageLabel(page), "チーム成績"));
+        teamPagesRoot.appendChild(btn);
+      });
+    }
+
     function resizeFrame() {
       try {
         const doc = guideFrame.contentDocument;
@@ -483,21 +581,32 @@
       }
     }
 
-    async function openPlayer(player) {
-      currentPlayer = player;
-      detailTitle.textContent = player.name || "";
+    function prepareSrcdoc(html) {
+      // srcdoc iframes resolve "#" links against the parent URL unless rewritten.
+      return String(html).replace(/\shref=(["'])#/gi, " href=$1about:srcdoc#");
+    }
+
+    async function openDocument(entry, title, frameTitle) {
+      currentPlayer = entry;
+      detailTitle.textContent = title || "";
+      guideFrame.title = frameTitle || title || "チーム専用コンテンツ";
       show("detail");
       window.scrollTo(0, 0);
       guideFrame.removeAttribute("srcdoc");
       guideFrame.style.height = "70vh";
-      const payload = await fetchJson("./" + player.file);
-      const html = await decryptJson(cryptoKey, payload);
+      const payload = await fetchJson("./" + entry.file);
+      const html = prepareSrcdoc(await decryptJson(cryptoKey, payload));
       guideFrame.onload = () => {
         resizeFrame();
         setTimeout(resizeFrame, 50);
         setTimeout(resizeFrame, 250);
+        setTimeout(resizeFrame, 800);
       };
       guideFrame.srcdoc = html;
+    }
+
+    async function openPlayer(player) {
+      await openDocument(player, player.name || "", "選手名鑑");
     }
 
     async function unlockWith(passphrase, persist) {
@@ -512,9 +621,11 @@
         const decoded = await decryptJson(cryptoKey, catalog);
         const parsed = JSON.parse(decoded);
         players = Array.isArray(parsed.players) ? parsed.players : [];
+        pages = Array.isArray(parsed.pages) ? parsed.pages : [];
         sessionPassphrase = passphrase;
         if (persist) sessionStorage.setItem(STORAGE_KEY, passphrase);
         searchBox.value = "";
+        renderTeamPages();
         renderList("");
         show("list");
         passphraseInput.value = "";
@@ -523,6 +634,7 @@
         sessionPassphrase = "";
         cryptoKey = null;
         players = [];
+        pages = [];
         show("lock");
         setError("合言葉が違うか、データを開けませんでした。もう一度入力してください。");
         passphraseInput.focus();
@@ -537,7 +649,9 @@
       sessionPassphrase = "";
       cryptoKey = null;
       players = [];
+      pages = [];
       currentPlayer = null;
+      teamPagesRoot.innerHTML = "";
       guideFrame.removeAttribute("srcdoc");
       setError("");
       show("lock");
